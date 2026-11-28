@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "secondary-fixed": "#ffddb4", "surface-container-highest": "#f9dbe5", "surface-dim": "#f0d2dc", "on-primary-fixed": "#3f0019", "surface-tint": "#ba0659", "primary-fixed-dim": "#ffb1c3", "primary-container": "#ff4b8b", "background": "#fff8f8", "outline-variant": "#e1bec4", "primary": "#ba0659", "surface": "#fff8f8", "on-secondary-fixed-variant": "#633f00", "on-tertiary-container": "#003024", "tertiary-fixed-dim": "#54ddb4", "inverse-on-surface": "#ffecf1", "tertiary-fixed": "#74fad0", "error": "#ba1a1a", "tertiary": "#006b53", "on-background": "#27171e", "secondary-container": "#feae2c", "surface-variant": "#f9dbe5", "inverse-primary": "#ffb1c3", "secondary-fixed-dim": "#ffb955", "on-tertiary-fixed-variant": "#00513e", "error-container": "#ffdad6", "surface-container": "#ffe8ef", "on-secondary-fixed": "#291800", "on-surface-variant": "#594046", "on-error-container": "#93000a", "outline": "#8d6f76", "on-error": "#ffffff", "on-tertiary": "#ffffff", "on-secondary-container": "#6b4500", "surface-container-low": "#fff0f3", "surface-container-high": "#ffe0ea", "on-primary-container": "#590027", "tertiary-container": "#00a481", "secondary": "#835500", "surface-bright": "#fff8f8", "on-primary-fixed-variant": "#8f0043", "on-secondary": "#ffffff", "inverse-surface": "#3e2b33", "surface-container-lowest": "#ffffff", "on-tertiary-fixed": "#002117", "primary-fixed": "#ffd9e0", "on-surface": "#27171e", "on-primary": "#ffffff" }, borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, spacing: { "space-xl": "2rem", "space-xs": "0.25rem", "margin": "1.25rem", "gutter": "1rem", "space-sm": "0.5rem", "space-md": "0.75rem", "space-lg": "1.25rem" }, fontFamily: { "headline-lg": ["Plus Jakarta Sans"], "display-hero-mobile": ["Plus Jakarta Sans"], "title-sm": ["Plus Jakarta Sans"], "display-hero": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"] }, fontSize: { "headline-lg": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "display-hero-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "800" }], "title-sm": ["16px", { "lineHeight": "22px", "fontWeight": "700" }], "display-hero": ["38px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "700" }], "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "500" }], "body-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }], "headline-md": ["20px", { "lineHeight": "26px", "fontWeight": "700" }] } } } }</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#fff8f8;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+
+    /* Ice cream dripping and melting keyframes */
+    @keyframes drip-stretch {
+      0%, 100% {
+        transform: scaleY(1) translateY(0);
+      }
+      50% {
+        transform: scaleY(1.14) translateY(3px);
+      }
+    }
+
+    @keyframes drip-stretch-slow {
+      0%, 100% {
+        transform: scaleY(1) translateY(0);
+      }
+      50% {
+        transform: scaleY(1.22) translateY(5px);
+      }
+    }
+
+    @keyframes drip-wobble {
+      0%, 100% {
+        transform: rotate(0deg) skewX(0deg);
+      }
+      25% {
+        transform: rotate(1.2deg) skewX(1deg);
+      }
+      75% {
+        transform: rotate(-1.2deg) skewX(-1deg);
+      }
+    }
+
+    @keyframes drop-fall {
+      0% {
+        transform: translateY(0) scale(0.7);
+        opacity: 0;
+      }
+      20% {
+        transform: translateY(2px) scale(1);
+        opacity: 0.95;
+      }
+      70% {
+        transform: translateY(28px) scale(0.9, 1.25);
+        opacity: 0.85;
+      }
+      95% {
+        transform: translateY(38px) scale(0.7, 1.4);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(40px) scale(0.4);
+        opacity: 0;
+      }
+    }
+
+    @keyframes sprinkle-float {
+      0%, 100% {
+        transform: translateY(0) rotate(var(--rot, 0deg));
+      }
+      50% {
+        transform: translateY(-2.5px) rotate(calc(var(--rot, 0deg) + 5deg));
+      }
+    }
+
+    .animate-drip-stretch {
+      animation: drip-stretch 4.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      transform-origin: top center;
+    }
+
+    .animate-drip-stretch-delayed {
+      animation: drip-stretch-slow 6.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite 1.2s;
+      transform-origin: top center;
+    }
+
+    .animate-drip-wobble {
+      animation: drip-wobble 7s ease-in-out infinite;
+      transform-origin: top center;
+    }
+
+    .animate-drop-1 {
+      animation: drop-fall 3.6s cubic-bezier(0.55, 0.05, 0.67, 0.95) infinite 0.6s;
+    }
+
+    .animate-drop-2 {
+      animation: drop-fall 4.4s cubic-bezier(0.55, 0.05, 0.67, 0.95) infinite 2.2s;
+    }
+
+    .animate-drop-3 {
+      animation: drop-fall 4.8s cubic-bezier(0.55, 0.05, 0.67, 0.95) infinite 1.4s;
+    }
+
+    .sprinkle {
+      animation: sprinkle-float 3.5s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-drip-stretch,
+      .animate-drip-stretch-delayed,
+      .animate-drip-wobble,
+      .animate-drop-1,
+      .animate-drop-2,
+      .animate-drop-3,
+      .sprinkle {
+        animation: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head><body class="bg-surface font-body-lg text-body-lg text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe transition-all select-none"><div class="absolute inset-0 -bottom-10 pointer-events-none overflow-visible z-0"><div class="absolute inset-0 h-28 bg-gradient-to-b from-primary-fixed/80 via-surface-container-high/60 to-transparent blur-sm"></div>
+<svg class="absolute top-0 left-0 w-full h-[116px] drop-shadow-[0_8px_14px_rgba(186,6,89,0.14)] overflow-visible" preserveaspectratio="none" viewbox="0 0 420 110">
+<defs>
+<lineargradient id="frostingGradBack" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#ffd9e0"></stop>
+<stop offset="50%" stop-color="#ffb1c3"></stop>
+<stop offset="100%" stop-color="#ffe0ea"></stop>
+</lineargradient>
+<lineargradient id="frostingGradFront" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#ffffff"></stop>
+<stop offset="35%" stop-color="#fff0f3"></stop>
+<stop offset="80%" stop-color="#ffe8ef"></stop>
+<stop offset="100%" stop-color="#ffd9e0"></stop>
+</lineargradient>
+<lineargradient id="frostingGloss" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"></stop>
+<stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop>
+</lineargradient>
+<filter height="130%" id="creamGlow" width="120%" x="-10%" y="-10%">
+<fedropshadow dx="0" dy="3" flood-color="#ba0659" flood-opacity="0.12" stddeviation="3"></fedropshadow>
+</filter>
+</defs>
+<!-- Back layer strawberry icing drip -->
+<path class="animate-drip-stretch-delayed" d="M0,0 L420,0 L420,52 C395,52 388,78 372,78 C358,78 350,56 332,56 C314,56 308,86 288,86 C270,86 264,60 248,60 C232,60 224,94 204,94 C184,94 178,64 160,64 C142,64 136,88 116,88 C98,88 92,58 72,58 C52,58 46,80 28,80 C14,80 8,56 0,56 Z" fill="url(#frostingGradBack)" opacity="0.85"></path>
+<!-- Front rich vanilla-strawberry melting cream drip -->
+<path class="animate-drip-stretch animate-drip-wobble" d="M0,0 L420,0 L420,44 C402,44 394,66 380,66 C366,66 360,48 344,48 C328,48 322,76 304,76 C288,76 282,50 264,50 C246,50 238,88 218,88 C198,88 192,52 174,52 C156,52 148,82 130,82 C112,82 106,54 88,54 C72,54 64,74 46,74 C30,74 22,46 0,46 Z" fill="url(#frostingGradFront)" filter="url(#creamGlow)"></path>
+<!-- Top gloss sheen curve -->
+<path d="M0,0 L420,0 L420,24 C360,26 310,22 260,25 C210,28 160,23 100,26 C50,28 20,25 0,24 Z" fill="url(#frostingGloss)" opacity="0.65"></path>
+</svg>
+<!-- Falling Sweet Droplets -->
+<div class="absolute left-[130px] top-[76px] animate-drop-1 pointer-events-none">
+<div class="w-2.5 h-3.5 bg-gradient-to-b from-[#ffffff] to-[#ffb1c3] rounded-full shadow-sm"></div>
+</div>
+<div class="absolute left-[218px] top-[82px] animate-drop-2 pointer-events-none">
+<div class="w-3 h-4 bg-gradient-to-b from-[#ffffff] to-[#ff4b8b] rounded-full shadow-sm"></div>
+</div>
+<div class="absolute left-[304px] top-[70px] animate-drop-3 pointer-events-none">
+<div class="w-2.5 h-3.5 bg-gradient-to-b from-[#ffffff] to-[#ffb1c3] rounded-full shadow-sm"></div>
+</div>
+<!-- Sprinkles scattered naturally in dripping glaze -->
+<div class="sprinkle absolute top-2 left-6 w-3.5 h-1.5 rounded-full bg-secondary-container shadow-xs" style="--rot: -25deg;"></div>
+<div class="sprinkle absolute top-5 left-24 w-4 h-1.5 rounded-full bg-primary-container shadow-xs" style="--rot: 35deg; animation-delay: 0.7s;"></div>
+<div class="sprinkle absolute top-3 left-48 w-3.5 h-1.5 rounded-full bg-tertiary-container shadow-xs" style="--rot: -12deg; animation-delay: 1.3s;"></div>
+<div class="sprinkle absolute top-6 left-[68%] w-4 h-1.5 rounded-full bg-secondary-fixed-dim shadow-xs" style="--rot: 40deg; animation-delay: 1.8s;"></div>
+<div class="sprinkle absolute top-2 right-12 w-3.5 h-1.5 rounded-full bg-primary shadow-xs" style="--rot: -30deg; animation-delay: 0.4s;"></div>
+<div class="sprinkle absolute top-8 left-36 w-2 h-2 rounded-full bg-tertiary shadow-xs" style="animation-delay: 2.1s;"></div>
+<div class="sprinkle absolute top-7 right-28 w-2 h-2 rounded-full bg-primary-container shadow-xs" style="animation-delay: 1.1s;"></div>
+</div><div class="relative z-10 h-16 px-margin flex items-center justify-between backdrop-blur-md bg-surface/50 border-b border-surface-container/40"><div class="flex items-center gap-space-sm"><div class="w-11 h-11 rounded-full bg-surface-container/90 backdrop-blur-md flex items-center justify-center text-primary shadow-sm border border-white/60"><span class="material-symbols-outlined text-[24px]">icecream</span></div><div class="flex flex-col"><span class="font-headline-md text-headline-md tracking-tight text-primary leading-none drop-shadow-xs">Ice Scream</span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Home</span></div></div><div class="flex items-center gap-space-sm"><button aria-label="Notifications" class="w-11 h-11 rounded-full bg-surface-container-low/90 backdrop-blur-md flex items-center justify-center text-on-surface hover:bg-surface-container active:scale-95 transition-all shadow-sm border border-white/60"><span class="material-symbols-outlined text-[22px]">notifications</span></button><a class="w-11 h-11 rounded-full bg-surface-container-low/90 backdrop-blur-md flex items-center justify-center shadow-sm border border-white/60 hover:bg-surface-container transition-all" data-path="profile" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary/20" src="https://lh3.googleusercontent.com/aida/ALJJyrDP6S9PfLoYuCXbUfQPF4VL5DHbvSN8gQ-c8rk5kNr5mE2M-KUH8d8QHEdY7mwHMLdtAMQlW7ipePTmmaUdNJfEhnv1J-YT9wAcFWoqgYKL4vgGMNk5U13OPGd1NWtaWBThCqGCl3_KUhxmeip6paH8MjCdLJZCBWF-zFJ2V4qnrxJsI15F998Xz-BvcI9yDYJmV6EH3ra9ezK-RcsHKXiVTp6Oyjxt0eyxvXE_FJsHWwuial86087NdBXu"/></a></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-28 bg-surface"><div class="flex flex-col w-full pb-8">
+<!-- Search & Filter Bar -->
+<div class="px-margin pt-space-md pb-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="flex-1 flex items-center bg-surface-container-low rounded-full px-space-md py-space-sm shadow-sm transition-all focus-within:shadow-md focus-within:bg-surface-container">
+<span class="material-symbols-outlined text-outline text-[22px] mr-space-xs">search</span>
+<input class="w-full bg-transparent border-0 outline-none font-body-md text-body-md text-on-surface placeholder:text-outline/70" placeholder="Search cravings, sundaes, pints..." type="text"/>
+</div>
+<button aria-label="Filter Options" class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center text-primary active:scale-95 transition-transform shadow-sm">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</button>
+</div>
+</div>
+<!-- Hero Featured Spotlight Banner -->
+<div class="px-margin py-space-sm">
+<div class="relative overflow-hidden rounded-xl bg-gradient-to-br from-surface-container-high via-surface-container to-secondary-fixed/40 p-space-lg shadow-[0_8px_24px_-4px_rgba(255,75,139,0.18)]">
+<!-- Decorative Sprinkles Graphic Background -->
+<div class="absolute inset-0 opacity-15 pointer-events-none">
+<svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+<circle cx="15%" cy="20%" fill="#ba0659" r="4"></circle>
+<circle cx="85%" cy="30%" fill="#feae2c" r="6"></circle>
+<rect fill="#ba0659" height="4" rx="2" transform="rotate(25 75 65)" width="12" x="75%" y="65%"></rect>
+<rect fill="#00a481" height="3" rx="1.5" transform="rotate(-35 25 75)" width="10" x="25%" y="75%"></rect>
+<circle cx="50%" cy="15%" fill="#ba0659" r="3"></circle>
+</svg>
+</div>
+<div class="relative z-10 flex items-center justify-between">
+<div class="flex-1 pr-space-sm">
+<span class="inline-block font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold mb-space-xs">
+            Flavor of the Week
+          </span>
+<h2 class="font-headline-lg text-headline-lg font-extrabold text-on-surface leading-tight tracking-tight">
+            BUBBLEGUM<br/>PINK
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs mb-space-md">
+            Sweet, playful &amp; bursting with joy!
+          </p>
+<button class="inline-flex items-center gap-space-xs px-space-lg py-space-sm rounded-full bg-primary-container text-on-primary font-label-lg text-label-lg shadow-[0_6px_20px_rgba(255,75,139,0.35)] active:scale-95 transition-all" onclick="triggerOrderToast('Bubblegum Pink')">
+<span>Order Now</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<div class="relative w-36 h-36 flex-shrink-0">
+<div class="absolute inset-0 bg-primary-fixed rounded-full blur-xl opacity-60 transform scale-90"></div>
+<img class="relative z-10 w-full h-full object-contain drop-shadow-[0_8px_16px_rgba(186,6,89,0.25)]" data-alt="Close up professional studio photo of a delicious creamy bubblegum pink artisanal ice cream tub scoop dessert decorated with pastel bubblegum balls and vibrant rainbow sprinkles, warm diffused dessert lighting, pink and cream studio backdrop, commercial 3D look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOyw_wb4uozDzSac5IWKElo601UEvpOgFPYKGA6gmQDePCCXEJvs-9QV1N45x43m48zHF4M9dE0acwwX-WgWGf9xmwWLYdYkrh3FfK-9f6PEB3g1wAvD7PNSxl-oelPMvnv4dT3xxC7NjlfrIrBtbFB00ijlSXcFUdMeLOD8tlShINHD92IO53QrmUpbhNPCgLWLmO16eWabnCYe_GZG_AwjTTEYsEWylzizhq18HS"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Category Pills Horizontal Row -->
+<div class="py-space-md">
+<div class="flex items-center gap-space-md px-margin overflow-x-auto no-scrollbar scroll-smooth" id="categoryRow">
+<!-- All Flavors (Active) -->
+<button class="cat-chip group flex flex-col items-center gap-space-xs min-w-[68px] focus:outline-none" onclick="switchCategory(this, 'all')">
+<div class="w-14 h-14 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-[0_4px_16px_rgba(255,75,139,0.3)] transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[24px]">apps</span>
+</div>
+<span class="font-label-sm text-label-sm font-bold text-primary transition-colors">All Flavors</span>
+</button>
+<!-- Sundaes -->
+<button class="cat-chip group flex flex-col items-center gap-space-xs min-w-[68px] focus:outline-none" onclick="switchCategory(this, 'sundaes')">
+<div class="w-14 h-14 rounded-full bg-surface-container-low text-on-surface-variant flex items-center justify-center transition-all group-hover:bg-surface-container active:scale-95">
+<span class="material-symbols-outlined text-[24px]">bakery_dining</span>
+</div>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface-variant transition-colors">Sundaes</span>
+</button>
+<!-- Shakes -->
+<button class="cat-chip group flex flex-col items-center gap-space-xs min-w-[68px] focus:outline-none" onclick="switchCategory(this, 'shakes')">
+<div class="w-14 h-14 rounded-full bg-surface-container-low text-on-surface-variant flex items-center justify-center transition-all group-hover:bg-surface-container active:scale-95">
+<span class="material-symbols-outlined text-[24px]">local_bar</span>
+</div>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface-variant transition-colors">Shakes</span>
+</button>
+<!-- Pints -->
+<button class="cat-chip group flex flex-col items-center gap-space-xs min-w-[68px] focus:outline-none" onclick="switchCategory(this, 'pints')">
+<div class="w-14 h-14 rounded-full bg-surface-container-low text-on-surface-variant flex items-center justify-center transition-all group-hover:bg-surface-container active:scale-95">
+<span class="material-symbols-outlined text-[24px]">takeout_dining</span>
+</div>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface-variant transition-colors">Pints</span>
+</button>
+<!-- Vegan -->
+<button class="cat-chip group flex flex-col items-center gap-space-xs min-w-[68px] focus:outline-none" onclick="switchCategory(this, 'vegan')">
+<div class="w-14 h-14 rounded-full bg-surface-container-low text-tertiary flex items-center justify-center transition-all group-hover:bg-surface-container active:scale-95">
+<span class="material-symbols-outlined text-[24px]">eco</span>
+</div>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface-variant transition-colors">Vegan</span>
+</button>
+</div>
+</div>
+<!-- Featured Flavors Section -->
+<div class="flex flex-col mt-space-sm">
+<div class="flex items-center justify-between px-margin mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<h3 class="font-headline-md text-headline-md text-on-surface font-extrabold">Featured Flavors</h3>
+<span class="w-2 h-2 rounded-full bg-primary-container inline-block"></span>
+</div>
+<button class="font-label-lg text-label-lg text-primary font-bold hover:underline flex items-center">
+<span>See All</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+<!-- Horizontal Snap Carousel for Product Cards -->
+<div class="flex gap-space-md px-margin overflow-x-auto no-scrollbar snap-x snap-mandatory pt-space-xs pb-space-md">
+<!-- Card 1: Bubblegum Pink -->
+<div class="snap-start flex-shrink-0 w-44 rounded-lg bg-surface-container-lowest p-space-sm shadow-[0_4px_16px_-2px_rgba(255,75,139,0.1)] flex flex-col justify-between relative group">
+<div class="absolute top-space-sm left-space-sm z-20">
+<span class="px-space-sm py-0.5 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm font-bold shadow-sm">
+            Popular
+          </span>
+</div>
+<button class="absolute top-space-sm right-space-sm z-20 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-sm flex items-center justify-center text-outline hover:text-primary active:scale-90 transition-all" onclick="toggleFavorite(this)">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<div class="relative w-full h-36 rounded-md overflow-hidden bg-surface-container-low flex items-center justify-center mb-space-sm">
+<div class="absolute w-24 h-24 rounded-full bg-primary-fixed/50 blur-lg"></div>
+<img class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Mouth-watering close up of a pink bubblegum ice cream cup topped with bubblegum syrup and white candy beads on soft pink studio background, delicious velvety texture, dessert food photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCM5tYW77RJ0SABacZwtBNZip5Zn8anbUZYL_xU6Yj45Bx83l7yjUY28gdQaJYB78c0HF6xp08uk85E1tCCUMlgtXYpWyuZ6fw95An8mBbiDbzGh7UI4a1JZ2laCnqZgqJ7Pzvev3W-Hxay30qFrUVMRS5h5qlVuJXzZSpWm7pizoAyLXPYoX8YsQhcS4l_NlgEDgxFszYTyVFAYQC9-fEEoWUTAhXcUy4O91WHSeBI"/>
+</div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-bold truncate">Bubblegum Pink</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-space-sm">Berry Candy Swirl</span>
+<div class="flex items-center justify-between mt-auto pt-space-xs">
+<span class="font-headline-md text-headline-md font-extrabold text-primary leading-none">$6.50</span>
+<button aria-label="Add Bubblegum Pink to cart" class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-md active:scale-90 transition-transform" onclick="triggerAddToCart('Bubblegum Pink', '$6.50')">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2: Mango Sunshine -->
+<div class="snap-start flex-shrink-0 w-44 rounded-lg bg-surface-container-lowest p-space-sm shadow-[0_4px_16px_-2px_rgba(255,75,139,0.1)] flex flex-col justify-between relative group">
+<button class="absolute top-space-sm right-space-sm z-20 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-sm flex items-center justify-center text-outline hover:text-primary active:scale-90 transition-all" onclick="toggleFavorite(this)">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<div class="relative w-full h-36 rounded-md overflow-hidden bg-secondary-fixed/30 flex items-center justify-center mb-space-sm">
+<div class="absolute w-24 h-24 rounded-full bg-secondary-container/40 blur-lg"></div>
+<img class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Vibrant tropical yellow mango sorbet ice cream cup with rich ripe mango puree drizzle and chia seed sprinkles, warm sunny ambient studio lighting, delicious summer dessert presentation" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKzY8IrHjDN9ydw3S9j9rjCoa-OH6BtZX9gH7F-fiB6oi__uCIn3-EbKGDyM2N2K5UnEDgD-oXyc8zg_oXb0E_SS-A3huHg6oolZ693YsejlyDe9tluKjr6IPZkyb0WGsYFxWjEZwUPRHJLWsxFU5cZA_5X7SV9cgyPwDod56J0viWaSAFbCZOEiSBWDHUB1tWqr4O9dHaa4WcgN74d_GQGxpqX9N-Z9eRNQSl2oqz"/>
+</div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-bold truncate">Mango Sunshine</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-space-sm">Alphonso Gelato</span>
+<div class="flex items-center justify-between mt-auto pt-space-xs">
+<span class="font-headline-md text-headline-md font-extrabold text-primary leading-none">$6.50</span>
+<button aria-label="Add Mango Sunshine to cart" class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-md active:scale-90 transition-transform" onclick="triggerAddToCart('Mango Sunshine', '$6.50')">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3: Mint Chocolate -->
+<div class="snap-start flex-shrink-0 w-44 rounded-lg bg-surface-container-lowest p-space-sm shadow-[0_4px_16px_-2px_rgba(255,75,139,0.1)] flex flex-col justify-between relative group">
+<button class="absolute top-space-sm right-space-sm z-20 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-sm flex items-center justify-center text-outline hover:text-primary active:scale-90 transition-all" onclick="toggleFavorite(this)">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<div class="relative w-full h-36 rounded-md overflow-hidden bg-tertiary-fixed/30 flex items-center justify-center mb-space-sm">
+<div class="absolute w-24 h-24 rounded-full bg-tertiary-container/30 blur-lg"></div>
+<img class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Gourmet pastel mint green ice cream cup generously sprinkled with dark chocolate flakes and fresh mint leaves garnish, creamy matte texture, crisp clean dessert aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8OOS7UcyqmRPFZ7WXZfDaU7Q0oUAbepeUOXdep39WeIoK-c_-W09rAIDa8z16j0P4cSILgnQ2t4lzwXyObKMWOUy5IWPpGtaBZ1Dg0eXpiYWUfQTJ_f0DxzipgECCfCXxcPZsOQf4JB2OZJiVkrnkUFoYoWuXKtVYv6BMsQvcYvsUljPvbkhH-Yueo5ILmzWGl_K9qJqQFXeJyidgJLkaFVHFCxHNOk1Z3C1VqM6J"/>
+</div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-bold truncate">Mint Chocolate</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-space-sm">Dark Crisp Shavings</span>
+<div class="flex items-center justify-between mt-auto pt-space-xs">
+<span class="font-headline-md text-headline-md font-extrabold text-primary leading-none">$6.50</span>
+<button aria-label="Add Mint Chocolate to cart" class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-md active:scale-90 transition-transform" onclick="triggerAddToCart('Mint Chocolate', '$6.50')">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4: Berry Swirl -->
+<div class="snap-start flex-shrink-0 w-44 rounded-lg bg-surface-container-lowest p-space-sm shadow-[0_4px_16px_-2px_rgba(255,75,139,0.1)] flex flex-col justify-between relative group">
+<button class="absolute top-space-sm right-space-sm z-20 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-sm flex items-center justify-center text-outline hover:text-primary active:scale-90 transition-all" onclick="toggleFavorite(this)">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<div class="relative w-full h-36 rounded-md overflow-hidden bg-surface-container flex items-center justify-center mb-space-sm">
+<div class="absolute w-24 h-24 rounded-full bg-primary/20 blur-lg"></div>
+<img class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Artisanal wild blueberry cheesecake gelato cup with vivid violet fruit swirls and golden graham cracker crumbs on top, vibrant studio food photography with warm pink tint" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRpncFCWYCL3UFwRFv7kHYK1btbJj69bRH2eawkzljirsY4TFpKPvq7A6MPaZqTKT1DnOztmqnL5bXN394Lj-H0aySGjBsFzPgJN8iYC6_fXVNBqDgMPINBvgB6oOB2u_KKBzYI4HAxUdCNjMcxe5_-L_x37qa7Q04xfZxRKoLQX5Zq-Zz7872ky0ZEFrHkXQmv48Sle8_CCROF3I0lQmMc-3NaJXz46JO1IFg6BTw"/>
+</div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-bold truncate">Berry Swirl</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-space-sm">Wild Blueberry Crisp</span>
+<div class="flex items-center justify-between mt-auto pt-space-xs">
+<span class="font-headline-md text-headline-md font-extrabold text-primary leading-none">$7.00</span>
+<button aria-label="Add Berry Swirl to cart" class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-md active:scale-90 transition-transform" onclick="triggerAddToCart('Berry Swirl', '$7.00')">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Promotional Loyalty Card Banner -->
+<div class="px-margin pt-space-xs pb-space-sm">
+<div class="relative overflow-hidden rounded-xl bg-gradient-to-r from-primary via-primary-container to-secondary-container p-space-lg text-on-primary shadow-[0_8px_24px_rgba(255,75,139,0.25)] flex items-center justify-between">
+<!-- Background Swirl Accents -->
+<div class="absolute -right-8 -bottom-8 w-40 h-40 bg-on-primary/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex-1 pr-space-md z-10">
+<div class="inline-flex items-center gap-space-xs px-space-sm py-0.5 rounded-full bg-on-primary/20 backdrop-blur-sm mb-space-xs">
+<span class="material-symbols-outlined text-[14px]">celebration</span>
+<span class="font-label-sm text-label-sm font-bold tracking-wide">First Scoop Gift</span>
+</div>
+<h4 class="font-headline-md text-headline-md font-extrabold leading-snug">
+          Scoop up happiness!<br/>
+<span class="text-secondary-fixed text-headline-lg font-display-hero-mobile">20% OFF</span>
+</h4>
+<p class="font-body-md text-body-md text-on-primary/90 mt-0.5">
+          Use code <strong class="underline decoration-secondary-fixed tracking-wider">FIRSTSCOOP</strong>
+</p>
+</div>
+<div class="relative w-24 h-24 flex-shrink-0 z-10">
+<div class="w-24 h-24 rounded-full bg-on-primary/20 backdrop-blur-md p-1.5 shadow-inner flex items-center justify-center">
+<img class="w-full h-full object-contain drop-shadow-md" data-alt="A round scoop of strawberry waffle crunch ice cream topped with rainbow confetti sprinkles and glazed cherry, soft isometric cut-out look on soft warm backdrop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZ3vJLyEsILxydopO1cJGendpZPL0gOyN_5i6sLwtPT83wm6Dxmx7lqzRknmtf768zchdq-UkL2-miY93VKJJmW71klvz6l-w_wPMXwpCXYkad6xgOAUXsyfJXKAq-cp4Y3TT8oZ-r4yeWtVmQC7DB1Wv4OPaQnnwu3gKo0108a0gx1B4hmJdjZdKZov5ky1WaOvYpqrK2QYEr5mWnTr797eviupBLMtkf3vo1N7cs"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Sweet Cart Toast Notification (Hidden by default) -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 z-40 bg-inverse-surface text-inverse-on-surface px-space-lg py-space-sm rounded-full shadow-2xl flex items-center gap-space-sm pointer-events-none opacity-0 translate-y-4 transition-all duration-300" id="cartToast">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px]">icecream</span>
+<span class="font-label-lg text-label-lg font-bold" id="toastMessage">Added to bag!</span>
+</div>
+</div>
+<script>
+  function switchCategory(btnElement, categoryKey) {
+    const allChips = document.querySelectorAll('.cat-chip');
+    allChips.forEach(chip => {
+      const circle = chip.querySelector('div');
+      const text = chip.querySelector('span');
+      
+      circle.className = 'w-14 h-14 rounded-full bg-surface-container-low text-on-surface-variant flex items-center justify-center transition-all group-hover:bg-surface-container active:scale-95';
+      text.className = 'font-label-sm text-label-sm font-semibold text-on-surface-variant transition-colors';
+    });
+
+    const activeCircle = btnElement.querySelector('div');
+    const activeText = btnElement.querySelector('span');
+    
+    activeCircle.className = 'w-14 h-14 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-[0_4px_16px_rgba(255,75,139,0.3)] transition-transform active:scale-95';
+    activeText.className = 'font-label-sm text-label-sm font-bold text-primary transition-colors';
+  }
+
+  function toggleFavorite(btn) {
+    const icon = btn.querySelector('.material-symbols-outlined');
+    const isFilled = icon.style.fontVariationSettings?.includes("'FILL' 1");
+    if (isFilled) {
+      icon.style.fontVariationSettings = "'FILL' 0";
+      icon.classList.remove('text-primary');
+      icon.classList.add('text-outline');
+    } else {
+      icon.style.fontVariationSettings = "'FILL' 1";
+      icon.classList.remove('text-outline');
+      icon.classList.add('text-primary');
+    }
+  }
+
+  let toastTimeout;
+  function triggerAddToCart(name, price) {
+    const toast = document.getElementById('cartToast');
+    const msg = document.getElementById('toastMessage');
+    if (!toast || !msg) return;
+
+    msg.textContent = `${name} (${price}) added!`;
+    toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+    toast.classList.add('opacity-100', 'translate-y-0');
+
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+      toast.classList.remove('opacity-100', 'translate-y-0');
+      toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+    }, 2200);
+  }
+
+  function triggerOrderToast(name) {
+    triggerAddToCart(name, 'Regular');
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-4px_24px_-4px_rgba(255,75,139,0.15)]" data-active-classes="text-primary font-bold"><div class="flex justify-around items-center h-20 px-space-sm"><a aria-current="page" class="flex flex-col items-center justify-center gap-space-xs w-16 h-12 rounded-full transition-all text-primary font-bold" data-path="home" href="#"><span class="material-symbols-outlined text-[24px]">home</span><span class="font-label-sm text-label-sm">Home</span></a><a class="flex flex-col items-center justify-center gap-space-xs w-16 h-12 rounded-full text-on-surface-variant transition-all" data-path="menu" href="#"><span class="material-symbols-outlined text-[24px]">storefront</span><span class="font-label-sm text-label-sm">Menu</span></a><a class="flex flex-col items-center justify-center gap-space-xs w-16 h-12 rounded-full text-on-surface-variant transition-all" data-path="rewards" href="#"><span class="material-symbols-outlined text-[24px]">loyalty</span><span class="font-label-sm text-label-sm">Rewards</span></a><a class="flex flex-col items-center justify-center gap-space-xs w-16 h-12 rounded-full text-on-surface-variant transition-all" data-path="profile" href="#"><span class="material-symbols-outlined text-[24px]">account_circle</span><span class="font-label-sm text-label-sm">Profile</span></a></div></nav></body></html>

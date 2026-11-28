@@ -1,0 +1,6 @@
+{
+  "name": "Ice Scream",
+  "description": "Artisanal ice cream parlor ordering, flavor customization, rewards club, live chilled delivery tracking, and parlor locator app.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

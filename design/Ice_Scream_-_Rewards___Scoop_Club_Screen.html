@@ -1,0 +1,448 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "secondary-fixed": "#ffddb4", "surface-container-highest": "#f9dbe5", "surface-dim": "#f0d2dc", "on-primary-fixed": "#3f0019", "surface-tint": "#ba0659", "primary-fixed-dim": "#ffb1c3", "primary-container": "#ff4b8b", "background": "#fff8f8", "outline-variant": "#e1bec4", "primary": "#ba0659", "surface": "#fff8f8", "on-secondary-fixed-variant": "#633f00", "on-tertiary-container": "#003024", "tertiary-fixed-dim": "#54ddb4", "inverse-on-surface": "#ffecf1", "tertiary-fixed": "#74fad0", "error": "#ba1a1a", "tertiary": "#006b53", "on-background": "#27171e", "secondary-container": "#feae2c", "surface-variant": "#f9dbe5", "inverse-primary": "#ffb1c3", "secondary-fixed-dim": "#ffb955", "on-tertiary-fixed-variant": "#00513e", "error-container": "#ffdad6", "surface-container": "#ffe8ef", "on-secondary-fixed": "#291800", "on-surface-variant": "#594046", "on-error-container": "#93000a", "outline": "#8d6f76", "on-error": "#ffffff", "on-tertiary": "#ffffff", "on-secondary-container": "#6b4500", "surface-container-low": "#fff0f3", "surface-container-high": "#ffe0ea", "on-primary-container": "#590027", "tertiary-container": "#00a481", "secondary": "#835500", "surface-bright": "#fff8f8", "on-primary-fixed-variant": "#8f0043", "on-secondary": "#ffffff", "inverse-surface": "#3e2b33", "surface-container-lowest": "#ffffff", "on-tertiary-fixed": "#002117", "primary-fixed": "#ffd9e0", "on-surface": "#27171e", "on-primary": "#ffffff" }, borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, spacing: { "space-xl": "2rem", "space-xs": "0.25rem", "margin": "1.25rem", "gutter": "1rem", "space-sm": "0.5rem", "space-md": "0.75rem", "space-lg": "1.25rem" }, fontFamily: { "headline-lg": ["Plus Jakarta Sans"], "display-hero-mobile": ["Plus Jakarta Sans"], "title-sm": ["Plus Jakarta Sans"], "display-hero": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"] }, fontSize: { "headline-lg": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "display-hero-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "800" }], "title-sm": ["16px", { "lineHeight": "22px", "fontWeight": "700" }], "display-hero": ["38px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "700" }], "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "500" }], "body-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }], "headline-md": ["20px", { "lineHeight": "26px", "fontWeight": "700" }] } } } }</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#fff8f8;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-lg text-body-lg text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(255,75,139,0.06)] pt-safe"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[24px]">icecream</span></div><div class="flex flex-col"><span class="font-headline-md text-headline-md tracking-tight text-primary leading-none">Ice Scream</span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Home</span></div></div><div class="flex items-center gap-space-sm"><button aria-label="Notifications" class="w-11 h-11 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span></button><a class="w-11 h-11 flex items-center justify-center" data-path="profile" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZAI9Ncd4OV5EL0QyVTJ8J18NyYG3ypTa2dhlHV7N1K58byVP7xwd5uFWty7UuRjO8lCEw5B1FpcJOh8v9TqyY7RbnhLk5zmwKIRU6_u_2K8Uk1xZhQz1J9rj314n2pDMF8Vk3GmDdBM7GRoff4k_q_7SkY-5RZYV128TpMQ7KOUu5tGZ1x3nv_jAw-5YXivDx6Uae39T1dCHo1uVvo-C76vAwHhZicucicfphDTjW-RWdH8JYgdk11g"></a></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-28 bg-surface"><div class="flex flex-col w-full pb-8">
+<!-- Gamified Member Loyalty Hero Card -->
+<section class="px-margin pt-space-md">
+<div class="relative overflow-hidden rounded-xl bg-gradient-to-br from-primary-container via-[#ff659f] to-secondary-container p-space-lg text-on-primary shadow-[0_10px_28px_rgba(255,75,139,0.32)]">
+<!-- Decorative Whimsical Cream Waves & Sprinkles Background -->
+<div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
+<div class="absolute right-4 bottom-2 text-white/10 select-none pointer-events-none">
+<span class="material-symbols-outlined text-[130px] leading-none opacity-30">icecream</span>
+</div>
+<!-- Top Profile & VIP Badge Bar -->
+<div class="relative z-10 flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover shadow-[0_4px_12px_rgba(0,0,0,0.15)] ring-2 ring-white/70" data-alt="Close-up portrait of Emma Watson smiling warmly wearing a blush pink linen shirt against an artisanal pastel ice cream parlor interior, soft warm studio lighting, 3D candy-like vibrant aesthetic, high quality editorial shot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZAI9Ncd4OV5EL0QyVTJ8J18NyYG3ypTa2dhlHV7N1K58byVP7xwd5uFWty7UuRjO8lCEw5B1FpcJOh8v9TqyY7RbnhLk5zmwKIRU6_u_2K8Uk1xZhQz1J9rj314n2pDMF8Vk3GmDdBM7GRoff4k_q_7SkY-5RZYV128TpMQ7KOUu5tGZ1x3nv_jAw-5YXivDx6Uae39T1dCHo1uVvo-C76vAwHhZicucicfphDTjW-RWdH8JYgdk11g">
+<span class="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-secondary-container text-on-secondary-container shadow-sm">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</span>
+</div>
+<div>
+<div class="flex items-center gap-1">
+<span class="font-headline-md text-title-sm text-white">Emma Watson</span>
+<span class="material-symbols-outlined text-[16px] text-yellow-200" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-white/90 bg-white/20 px-2 py-0.5 rounded-full inline-block backdrop-blur-sm">Tier 2 Gold Scoop</span>
+</div>
+</div>
+<button aria-label="Open In-Store QR" class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-white text-primary shadow-[0_4px_14px_rgba(0,0,0,0.12)] active:scale-95 transition-transform duration-150" id="qr-scan-btn">
+<span class="material-symbols-outlined text-[18px]">qr_code_2</span>
+<span class="font-label-sm text-label-sm font-bold">In-Parlor QR</span>
+</button>
+</div>
+<!-- Points Metric Centerpiece -->
+<div class="relative z-10 mt-5 flex items-baseline justify-between">
+<div>
+<span class="font-label-sm text-label-sm font-semibold tracking-wide text-white/80 block uppercase">Total Balance</span>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-display-hero-mobile text-display-hero-mobile text-white drop-shadow-sm font-extrabold tracking-tight">385</span>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-yellow-100 font-bold leading-tight">Sweet Pts</span>
+<span class="font-label-sm text-[10px] text-white/80 leading-none">~$19.25 value</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-black/15 backdrop-blur-md px-3 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-[18px] text-secondary-fixed-dim" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm text-label-sm text-white font-bold">+25 pts pending</span>
+</div>
+</div>
+<!-- Candy Fill Progress Gauge -->
+<div class="relative z-10 mt-5 pt-3 border-t border-white/20">
+<div class="flex items-center justify-between text-white text-xs mb-1.5">
+<span class="font-label-sm text-label-sm text-white/95 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">takeout_dining</span>
+            Free Artisan Pint Reward
+          </span>
+<span class="font-label-sm text-label-sm font-bold text-yellow-100">115 pts left</span>
+</div>
+<div class="w-full h-3.5 bg-black/20 rounded-full p-0.5 overflow-hidden backdrop-blur-xs">
+<div class="h-full rounded-full bg-gradient-to-r from-secondary-fixed via-secondary-container to-white relative transition-all duration-700 ease-out flex items-center justify-end pr-1" style="width: 77%;">
+<div class="w-2 h-2 rounded-full bg-primary-container animate-ping opacity-80"></div>
+</div>
+</div>
+<div class="flex justify-between items-center mt-1.5 font-label-sm text-[10px] text-white/75">
+<span>Current: 385 pts</span>
+<span>Goal: 500 pts</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Daily Churn Wheel / Gamified Drop -->
+<section class="px-margin mt-space-lg">
+<div class="relative overflow-hidden rounded-lg bg-surface-container-low p-space-md shadow-[0_4px_16px_-2px_rgba(255,75,139,0.08)] flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed shadow-[0_4px_10px_rgba(254,174,44,0.35)] shrink-0">
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: 'FILL' 1;">casino</span>
+</div>
+<div class="flex flex-col min-w-0 pr-2">
+<div class="flex items-center gap-1.5">
+<span class="font-title-sm text-title-sm text-on-surface truncate">Daily Churn Wheel</span>
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant line-clamp-1">Spin to unlock free toppings or 2x points!</span>
+</div>
+</div>
+<button class="shrink-0 px-4 py-2.5 rounded-full bg-primary-container text-on-primary font-label-lg text-label-lg shadow-[0_6px_20px_rgba(255,75,139,0.35)] active:scale-95 transition-transform duration-150" id="spin-wheel-btn">
+        Spin!
+      </button>
+</div>
+</section>
+<!-- Redeem Points Gallery -->
+<section class="mt-space-xl">
+<div class="px-margin flex items-center justify-between mb-space-md">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Redeem Sweet Points</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Tap to exchange your scoops instantly</p>
+</div>
+<a class="font-label-lg text-label-lg text-primary hover:opacity-80 transition-opacity" href="#">History</a>
+</div>
+<!-- Horizontal Snap Scroll Strip -->
+<div class="flex overflow-x-auto gap-3 px-margin pb-2 snap-x snap-mandatory no-scrollbar">
+<!-- Card 1: 100 pts (Unlocked) -->
+<div class="snap-start shrink-0 w-44 rounded-lg bg-surface-container-lowest p-space-md shadow-[0_4px_16px_-2px_rgba(255,75,139,0.08)] flex flex-col justify-between">
+<div>
+<div class="relative w-full h-28 rounded-DEFAULT overflow-hidden bg-surface-container mb-space-sm flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Golden crisp freshly baked waffle cone dipped in warm ruby chocolate glaze with pastel sprinkles, set on clean pastel cream background, soft appetizing studio lighting, tactile confectionery commercial photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDl2gTNFe_RmL_cYEqTAsg3S1vaGEQ2jm6ezEgrmUhbBCi3HCvrGIV49rf5IjuaeEMV0Cs0d91SjCFBgAaQH1BNTa4NbdOohjKi0VNhf2ASIEqiOQ2KQMcvieA5ADWR4kSwyB2AV6iZ8rGcsTzu6HUsmsKtbd3Dil638yGGQyf6ochyPPdPSXZKUJmr3rmS6VKfurPS2tyZu16sYImrC-Gn5fMA5IT6bu2kKMoyB4u5">
+<span class="absolute top-2 right-2 bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-0.5 rounded-full">
+              100 Pts
+            </span>
+</div>
+<span class="font-label-sm text-[10px] uppercase tracking-wider text-tertiary font-bold block">Available Now</span>
+<h3 class="font-title-sm text-title-sm text-on-surface leading-tight mt-0.5">Waffle Cone Upgrade</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-[11px] mt-1 line-clamp-1">Fresh cinnamon crunch</p>
+</div>
+<button class="mt-3 w-full py-2 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm font-bold shadow-[0_4px_12px_rgba(255,75,139,0.3)] active:scale-95 transition-transform">
+          Redeem 100 Pts
+        </button>
+</div>
+<!-- Card 2: 250 pts (Unlocked) -->
+<div class="snap-start shrink-0 w-44 rounded-lg bg-surface-container-lowest p-space-md shadow-[0_4px_16px_-2px_rgba(255,75,139,0.08)] flex flex-col justify-between">
+<div>
+<div class="relative w-full h-28 rounded-DEFAULT overflow-hidden bg-surface-container mb-space-sm flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Artisanal ice cream sundae bowl overflowing with hot pink strawberry gelato, chocolate cookie crumble, and shiny rainbow popping candy toppings, light peach background, high detail dessert shot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2CnWHhIsBuI0sZgw_rHHc5ZbdKy-ATe2WjyIN2HLkAwUY20nUSD4vmcORkP9oNlSY9pC-fRDoePXGwqls4nuJMHoNlRxT8FO4CiOk1zkaE2wknW_4lglYZIG0DMdUPS5bExrG4_tA878vU7tO3ag01YVDOR_VNof4JK6OIKQJMCbf_KU8WlvKlLSU8xJMDBONZPElFsxXNhIair9hx4T0E1AHwTGBoRws6jVEFV_n">
+<span class="absolute top-2 right-2 bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-0.5 rounded-full">
+              250 Pts
+            </span>
+</div>
+<span class="font-label-sm text-[10px] uppercase tracking-wider text-tertiary font-bold block">Available Now</span>
+<h3 class="font-title-sm text-title-sm text-on-surface leading-tight mt-0.5">Topping Trio Extravaganza</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-[11px] mt-1 line-clamp-1">Any 3 deluxe toppings</p>
+</div>
+<button class="mt-3 w-full py-2 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm font-bold shadow-[0_4px_12px_rgba(255,75,139,0.3)] active:scale-95 transition-transform">
+          Redeem 250 Pts
+        </button>
+</div>
+<!-- Card 3: 500 pts (Locked / In Progress) -->
+<div class="snap-start shrink-0 w-44 rounded-lg bg-surface-container-low p-space-md opacity-95 shadow-sm flex flex-col justify-between">
+<div>
+<div class="relative w-full h-28 rounded-DEFAULT overflow-hidden bg-surface-container mb-space-sm flex items-center justify-center">
+<img class="w-full h-full object-cover grayscale-[30%]" data-alt="Chic takeaway artisanal ice cream pint tub branded with pink Scoopa logo, surrounded by scattered raspberries and mint leaves, high fashion dessert packaging aesthetic, soft morning light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxfEhWt4pLs9BJV3X4NpRyBtZejF0H2DkOh61dHpji0zayivXRqFkSGyEcwbsnH4yjrd1AtGt5nMC3uGf_LIplJTCh10PtolRYiQPF3zMxbRkBYPV5jjzGoUqvtz-AUColfu_5UxFcyR07VI-KbNhKeDzpCETaMMotVPYhp27Yw9KBiIJpCj6xfhiyv3uZGTzwf4NPhIhb5N2zRxqJrIU8-XMIzjuhGN0C_ievSzoR">
+<div class="absolute inset-0 bg-on-surface/20 backdrop-blur-[1px] flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[28px]">lock</span>
+</div>
+<span class="absolute top-2 right-2 bg-inverse-surface text-inverse-on-surface text-[10px] font-bold px-2 py-0.5 rounded-full">
+              500 Pts
+            </span>
+</div>
+<span class="font-label-sm text-[10px] uppercase tracking-wider text-primary font-bold block">Need 115 pts</span>
+<h3 class="font-title-sm text-title-sm text-on-surface leading-tight mt-0.5">Signature Pint (Any Flavor)</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-[11px] mt-1 line-clamp-1">Hand-packed pint</p>
+</div>
+<button class="mt-3 w-full py-2 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm font-semibold opacity-75 cursor-not-allowed" disabled="">
+          Locked (385/500)
+        </button>
+</div>
+<!-- Card 4: 1,000 pts (Exclusive VIP Tier) -->
+<div class="snap-start shrink-0 w-44 rounded-lg bg-surface-container-low p-space-md opacity-95 shadow-sm flex flex-col justify-between">
+<div>
+<div class="relative w-full h-28 rounded-DEFAULT overflow-hidden bg-surface-container mb-space-sm flex items-center justify-center">
+<img class="w-full h-full object-cover grayscale-[40%]" data-alt="Cream canvas designer tote bag featuring embroidered pastel ice cream cone illustration beside an enamel gold pin, arranged flat lay on candy pink background, stylish merchandising." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsuQLNCe3jjRGhGVkTv-FpPdxrpbEqw77SOXj68Wwqljo66ndrb-eT2VPUkwa4lM1BWARUoqrkHcZ0ZAnPLdVCzpNgnwfiRu__rWniFvSL_mwTLzam5AfkB_Fh9xzDrExGazsH33G5M5PrItoalucQ90-856C3CbwY5F5_Ufdblngv5tUalszgs0dcJO9ONtvcVYDo1WE8GOnxshyKVXgd-r-UBI6gDI3xi3wRSW_u">
+<div class="absolute inset-0 bg-on-surface/25 backdrop-blur-[1px] flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[28px]">lock</span>
+</div>
+<span class="absolute top-2 right-2 bg-inverse-surface text-inverse-on-surface text-[10px] font-bold px-2 py-0.5 rounded-full">
+              1,000 Pts
+            </span>
+</div>
+<span class="font-label-sm text-[10px] uppercase tracking-wider text-on-surface-variant font-bold block">VIP Club Exclusive</span>
+<h3 class="font-title-sm text-title-sm text-on-surface leading-tight mt-0.5">Tote &amp; Enamel Pin Set</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-[11px] mt-1 line-clamp-1">Limited merchandise drop</p>
+</div>
+<button class="mt-3 w-full py-2 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm font-semibold opacity-75 cursor-not-allowed" disabled="">
+          Locked (385/1k)
+        </button>
+</div>
+</div>
+</section>
+<!-- Member Exclusive Perks & Daily Treats -->
+<section class="px-margin mt-space-xl">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-space-md">Club Perks &amp; Specials</h2>
+<div class="space-y-3">
+<!-- Perk 1: Double Points -->
+<div class="flex items-center gap-3 p-space-md rounded-lg bg-surface-container-low shadow-sm">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm text-on-surface">Double Points Tuesday</span>
+<span class="px-2 py-0.5 text-[9px] font-bold rounded-full bg-secondary-fixed text-on-secondary-fixed">TODAY</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-1">Earn 2x Sweet Points on all waffle cones &amp; sundaes.</p>
+</div>
+<button class="shrink-0 w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+<!-- Perk 2: VIP Secret Flavor Drop -->
+<div class="flex items-center gap-3 p-space-md rounded-lg bg-surface-container-low shadow-sm">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary shrink-0">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">local_cafe</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm text-on-surface">Secret VIP Flavor Access</span>
+<span class="px-2 py-0.5 text-[9px] font-bold rounded-full bg-primary-fixed text-primary">EARLY</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-1">Honey Lavender Swirl available only to Gold Scoopers.</p>
+</div>
+<button class="shrink-0 w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Sweet Club Collectible Badges Grid -->
+<section class="px-margin mt-space-xl">
+<div class="flex items-center justify-between mb-space-md">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Flavor Journey Badges</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Collect moments &amp; unlock secret toppings</p>
+</div>
+<span class="font-label-sm text-label-sm font-bold text-primary bg-primary-fixed px-2.5 py-1 rounded-full">4 / 12 Unlocked</span>
+</div>
+<!-- 2x2 Grid of Bento Badges -->
+<div class="grid grid-cols-2 gap-3">
+<!-- Badge 1: Flavor Explorer (Unlocked) -->
+<div class="p-space-md rounded-lg bg-surface-container-lowest shadow-[0_4px_16px_-2px_rgba(255,75,139,0.06)] flex flex-col items-center text-center">
+<div class="w-14 h-14 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed mb-2 shadow-[0_4px_10px_rgba(254,174,44,0.3)]">
+<span class="material-symbols-outlined text-[30px]" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+<span class="font-title-sm text-title-sm text-on-surface">Flavor Explorer</span>
+<span class="font-body-md text-[11px] text-on-surface-variant mt-0.5">Tasted 12 / 30 Flavors</span>
+<div class="w-full bg-surface-container rounded-full h-1.5 mt-2.5 overflow-hidden">
+<div class="bg-secondary-container h-full rounded-full" style="width: 40%;"></div>
+</div>
+</div>
+<!-- Badge 2: Night Owl Scooper (Unlocked) -->
+<div class="p-space-md rounded-lg bg-surface-container-lowest shadow-[0_4px_16px_-2px_rgba(255,75,139,0.06)] flex flex-col items-center text-center">
+<div class="w-14 h-14 rounded-full bg-primary-fixed flex items-center justify-center text-primary mb-2 shadow-[0_4px_10px_rgba(255,75,139,0.25)]">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">bedtime</span>
+</div>
+<span class="font-title-sm text-title-sm text-on-surface">Night Owl</span>
+<span class="font-body-md text-[11px] text-on-surface-variant mt-0.5">Craving hit after 9 PM</span>
+<span class="mt-2 text-[10px] font-bold text-tertiary bg-tertiary-fixed/40 px-2 py-0.5 rounded-full">Unlocked 🌙</span>
+</div>
+<!-- Badge 3: Sundae Master (Unlocked) -->
+<div class="p-space-md rounded-lg bg-surface-container-lowest shadow-[0_4px_16px_-2px_rgba(255,75,139,0.06)] flex flex-col items-center text-center">
+<div class="w-14 h-14 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary mb-2 shadow-[0_4px_10px_rgba(0,164,129,0.25)]">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">bakery_dining</span>
+</div>
+<span class="font-title-sm text-title-sm text-on-surface">Sundae Master</span>
+<span class="font-body-md text-[11px] text-on-surface-variant mt-0.5">Crafted 5 DIY Sundaes</span>
+<span class="mt-2 text-[10px] font-bold text-tertiary bg-tertiary-fixed/40 px-2 py-0.5 rounded-full">Unlocked 🍨</span>
+</div>
+<!-- Badge 4: Pioneer (Unlocked) -->
+<div class="p-space-md rounded-lg bg-surface-container-lowest shadow-[0_4px_16px_-2px_rgba(255,75,139,0.06)] flex flex-col items-center text-center">
+<div class="w-14 h-14 rounded-full bg-surface-container-high flex items-center justify-center text-primary mb-2">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<span class="font-title-sm text-title-sm text-on-surface">First Pioneer</span>
+<span class="font-body-md text-[11px] text-on-surface-variant mt-0.5">Joined Day 1 of Launch</span>
+<span class="mt-2 text-[10px] font-bold text-tertiary bg-tertiary-fixed/40 px-2 py-0.5 rounded-full">Unlocked ⭐</span>
+</div>
+</div>
+</section>
+<!-- Refer a Sweet Tooth Feature Card -->
+<section class="px-margin mt-space-xl">
+<div class="relative overflow-hidden rounded-xl bg-gradient-to-r from-surface-container to-surface-container-high p-space-lg shadow-[0_8px_24px_-4px_rgba(255,75,139,0.15)]">
+<div class="relative z-10 flex flex-col">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary text-[22px]" style="font-variation-settings: 'FILL' 1;">celebration</span>
+<span class="font-headline-md text-headline-md text-primary font-bold">Give $5, Get $5</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-snug">
+          Share your love of gelato! Friends get <strong class="text-on-surface">$5 off</strong> their first scoop box, and you receive <strong class="text-primary">+100 Sweet Points</strong> when they order.
+        </p>
+<!-- Referral Code Input Capsule with Micro-interaction -->
+<div class="mt-4 flex items-center justify-between bg-surface-container-lowest px-4 py-2.5 rounded-full shadow-inner">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">tag</span>
+<span class="font-title-sm text-title-sm tracking-wider text-on-surface font-extrabold" id="referral-code">SWEETEMMA</span>
+</div>
+<button class="flex items-center gap-1 bg-primary text-on-primary font-label-sm text-label-sm px-3.5 py-1.5 rounded-full shadow-[0_4px_12px_rgba(186,6,89,0.3)] active:scale-95 transition-all" id="copy-code-btn">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+<span id="copy-btn-label">Copy</span>
+</button>
+</div>
+<button class="mt-3 w-full py-3 rounded-full bg-secondary-container text-on-secondary-container font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 shadow-sm active:scale-98 transition-transform" id="share-link-btn">
+<span class="material-symbols-outlined text-[18px]">share</span>
+          Share Invite Link
+        </button>
+</div>
+</div>
+</section>
+<!-- In-Parlor QR Code Modal Overlay -->
+<div class="fixed inset-0 z-50 bg-on-surface/60 backdrop-blur-sm hidden items-center justify-center p-margin" id="qr-modal">
+<div class="w-full max-w-sm rounded-xl bg-surface-container-lowest p-space-lg text-center shadow-[0_12px_36px_rgba(0,0,0,0.25)] animate-in fade-in zoom-in duration-200">
+<div class="flex justify-end">
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant" id="close-qr-btn">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="w-16 h-16 mx-auto rounded-full bg-primary-fixed flex items-center justify-center text-primary mb-3">
+<span class="material-symbols-outlined text-[32px]">qr_code_scanner</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Emma's Member Pass</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Scan at the parlor terminal before paying to earn 2x points today!</p>
+<!-- Simulated Crisp QR Graphic -->
+<div class="my-5 p-4 rounded-lg bg-surface-container-low inline-block shadow-inner"><div class="w-48 h-48 rounded-lg overflow-hidden bg-black flex items-center justify-center p-1 shadow-md"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs2gNyGG5ndFC8IJxu_7qH2TZKEz1ybYpR2qlCddGVbXqIfSXzNqHSmNDkVeAS3C2iUQzseJPfj7dUSfxhrKRoJelNX7i13xOcs2uvidGiimpuMWSqSDKtwmQiyoiibfev0EKunnNBHvrf6FrlhTV7v6PO_DL608R3Jynj5Tt-GSQ2nlPGY2SHktn-MV7HmOLHKbMcsozwFwKDEPjs2kLntjCM5LD9N6znRrgqqb4KHfSk64TtZZtqWg" alt="In-Parlor QR Code" class="w-full h-full object-contain rounded"></div></div>
+<span class="font-label-sm text-label-sm text-primary font-bold block">Refreshes in 1:45 min</span>
+</div>
+</div>
+<!-- Spin Wheel Celebration Toast Notification -->
+<div class="fixed top-20 left-1/2 -translate-x-1/2 z-50 rounded-full bg-primary-container text-on-primary px-5 py-2.5 font-label-lg text-label-lg shadow-[0_6px_20px_rgba(255,75,139,0.4)] flex items-center gap-2 transition-all duration-300 opacity-0 pointer-events-none -translate-y-4" id="toast-notify">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">celebration</span>
+<span id="toast-text">Code copied to clipboard!</span>
+</div>
+</div>
+<script>
+  (function() {
+    // QR Code Modal Toggle
+    const qrBtn = document.getElementById('qr-scan-btn');
+    const qrModal = document.getElementById('qr-modal');
+    const closeQrBtn = document.getElementById('close-qr-btn');
+
+    if (qrBtn && qrModal && closeQrBtn) {
+      qrBtn.addEventListener('click', () => {
+        qrModal.classList.remove('hidden');
+        qrModal.classList.add('flex');
+      });
+      closeQrBtn.addEventListener('click', () => {
+        qrModal.classList.add('hidden');
+        qrModal.classList.remove('flex');
+      });
+      qrModal.addEventListener('click', (e) => {
+        if (e.target === qrModal) {
+          qrModal.classList.add('hidden');
+          qrModal.classList.remove('flex');
+        }
+      });
+    }
+
+    // Toast Notification Utility
+    const toast = document.getElementById('toast-notify');
+    const toastText = document.getElementById('toast-text');
+    function showToast(message) {
+      if (!toast || !toastText) return;
+      toastText.textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none', '-translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2500);
+    }
+
+    // Copy Referral Code Action
+    const copyBtn = document.getElementById('copy-code-btn');
+    const copyLabel = document.getElementById('copy-btn-label');
+    if (copyBtn && copyLabel) {
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard?.writeText('SWEETEMMA').catch(() => {});
+        copyLabel.textContent = 'Copied!';
+        showToast('Referral code SWEETEMMA copied! 🎉');
+        setTimeout(() => {
+          copyLabel.textContent = 'Copy';
+        }, 2000);
+      });
+    }
+
+    // Share link trigger
+    const shareBtn = document.getElementById('share-link-btn');
+    if (shareBtn) {
+      shareBtn.addEventListener('click', () => {
+        if (navigator.share) {
+          navigator.share({
+            title: 'Ice Scream Club',
+            text: 'Join me for artisanal scoops! Use code SWEETEMMA for $5 off.',
+            url: window.location.href,
+          }).catch(() => {});
+        } else {
+          showToast('Invite link copied! Share with friends 🍦');
+        }
+      });
+    }
+
+    // Spin Daily Wheel Action
+    const spinBtn = document.getElementById('spin-wheel-btn');
+    if (spinBtn) {
+      spinBtn.addEventListener('click', () => {
+        spinBtn.disabled = true;
+        spinBtn.textContent = 'Spinning...';
+        setTimeout(() => {
+          spinBtn.textContent = 'Claimed!';
+          spinBtn.classList.replace('bg-primary-container', 'bg-surface-container-highest');
+          spinBtn.classList.replace('text-on-primary', 'text-on-surface-variant');
+          showToast('Woohoo! You won a FREE Crushed Cone Topping! 🎡✨');
+        }, 1200);
+      });
+    }
+
+    // Bottom Navigation Active Indicator Sync
+    const bottomNavLinks = document.querySelectorAll('nav a');
+    bottomNavLinks.forEach(link => {
+      if (link.getAttribute('data-path') === 'rewards') {
+        link.classList.remove('text-on-surface-variant');
+        link.classList.add('text-primary', 'font-bold');
+        const icon = link.querySelector('.material-symbols-outlined');
+        if (icon) {
+          icon.style.fontVariationSettings = "'FILL' 1";
+        }
+      } else {
+        link.classList.remove('text-primary', 'font-bold');
+        link.classList.add('text-on-surface-variant');
+        const icon = link.querySelector('.material-symbols-outlined');
+        if (icon) {
+          icon.style.fontVariationSettings = "'FILL' 0";
+        }
+      }
+    });
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-4px_24px_-4px_rgba(255,75,139,0.15)]" data-active-classes="text-primary font-bold"><div class="flex justify-around items-center h-20 px-space-sm"><a class="flex flex-col items-center justify-center gap-space-xs w-16 h-12 rounded-full text-on-surface-variant transition-all" data-path="home" href="#"><span class="material-symbols-outlined text-[24px]">home</span><span class="font-label-sm text-label-sm">Home</span></a><a class="flex flex-col items-center justify-center gap-space-xs w-16 h-12 rounded-full text-on-surface-variant transition-all" data-path="menu" href="#"><span class="material-symbols-outlined text-[24px]">storefront</span><span class="font-label-sm text-label-sm">Menu</span></a><a class="flex flex-col items-center justify-center gap-space-xs w-16 h-12 rounded-full text-on-surface-variant transition-all" data-path="rewards" href="#"><span class="material-symbols-outlined text-[24px]">loyalty</span><span class="font-label-sm text-label-sm">Rewards</span></a><a class="flex flex-col items-center justify-center gap-space-xs w-16 h-12 rounded-full text-on-surface-variant transition-all" data-path="profile" href="#"><span class="material-symbols-outlined text-[24px]">account_circle</span><span class="font-label-sm text-label-sm">Profile</span></a></div></nav>
+
+</body></html>

@@ -1,0 +1,492 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "secondary-fixed": "#ffddb4", "surface-container-highest": "#f9dbe5", "surface-dim": "#f0d2dc", "on-primary-fixed": "#3f0019", "surface-tint": "#ba0659", "primary-fixed-dim": "#ffb1c3", "primary-container": "#ff4b8b", "background": "#fff8f8", "outline-variant": "#e1bec4", "primary": "#ba0659", "surface": "#fff8f8", "on-secondary-fixed-variant": "#633f00", "on-tertiary-container": "#003024", "tertiary-fixed-dim": "#54ddb4", "inverse-on-surface": "#ffecf1", "tertiary-fixed": "#74fad0", "error": "#ba1a1a", "tertiary": "#006b53", "on-background": "#27171e", "secondary-container": "#feae2c", "surface-variant": "#f9dbe5", "inverse-primary": "#ffb1c3", "secondary-fixed-dim": "#ffb955", "on-tertiary-fixed-variant": "#00513e", "error-container": "#ffdad6", "surface-container": "#ffe8ef", "on-secondary-fixed": "#291800", "on-surface-variant": "#594046", "on-error-container": "#93000a", "outline": "#8d6f76", "on-error": "#ffffff", "on-tertiary": "#ffffff", "on-secondary-container": "#6b4500", "surface-container-low": "#fff0f3", "surface-container-high": "#ffe0ea", "on-primary-container": "#590027", "tertiary-container": "#00a481", "secondary": "#835500", "surface-bright": "#fff8f8", "on-primary-fixed-variant": "#8f0043", "on-secondary": "#ffffff", "inverse-surface": "#3e2b33", "surface-container-lowest": "#ffffff", "on-tertiary-fixed": "#002117", "primary-fixed": "#ffd9e0", "on-surface": "#27171e", "on-primary": "#ffffff" }, borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, spacing: { "space-xl": "2rem", "space-xs": "0.25rem", "margin": "1.25rem", "gutter": "1rem", "space-sm": "0.5rem", "space-md": "0.75rem", "space-lg": "1.25rem" }, fontFamily: { "headline-lg": ["Plus Jakarta Sans"], "display-hero-mobile": ["Plus Jakarta Sans"], "title-sm": ["Plus Jakarta Sans"], "display-hero": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"] }, fontSize: { "headline-lg": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "display-hero-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "800" }], "title-sm": ["16px", { "lineHeight": "22px", "fontWeight": "700" }], "display-hero": ["38px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "700" }], "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "500" }], "body-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }], "headline-md": ["20px", { "lineHeight": "26px", "fontWeight": "700" }] } } } }</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#fff8f8;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-lg text-body-lg text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(255,75,139,0.06)] pt-safe"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[24px]">icecream</span></div><div class="flex flex-col"><span class="font-headline-md text-headline-md tracking-tight text-primary leading-none">Ice Scream</span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Home</span></div></div><div class="flex items-center gap-space-sm"><button aria-label="Notifications" class="w-11 h-11 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span></button><a class="w-11 h-11 flex items-center justify-center" data-path="profile" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrDP6S9PfLoYuCXbUfQPF4VL5DHbvSN8gQ-c8rk5kNr5mE2M-KUH8d8QHEdY7mwHMLdtAMQlW7ipePTmmaUdNJfEhnv1J-YT9wAcFWoqgYKL4vgGMNk5U13OPGd1NWtaWBThCqGCl3_KUhxmeip6paH8MjCdLJZCBWF-zFJ2V4qnrxJsI15F998Xz-BvcI9yDYJmV6EH3ra9ezK-RcsHKXiVTp6Oyjxt0eyxvXE_FJsHWwuial86087NdBXu"></a></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-28 bg-surface"><div class="flex flex-col w-full pb-8">
+<!-- Top Section: Header & Fulfillment Toggle -->
+<section class="px-margin pt-2 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<h1 class="font-headline-lg text-headline-lg tracking-tight text-on-surface">My Sweet Bag</h1>
+<span class="bg-primary-container/20 text-primary font-label-sm text-label-sm px-2.5 py-1 rounded-full font-bold">2 Items</span>
+</div>
+<button aria-label="Clear bag" class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1 font-label-lg text-label-lg">
+<span class="material-symbols-outlined text-[18px]">delete_sweep</span>
+<span>Clear</span>
+</button>
+</div>
+<!-- Fulfillment Segmented Toggle -->
+<div class="bg-surface-container-high p-1 rounded-full flex relative shadow-sm">
+<button class="flex-1 py-2.5 px-3 rounded-full flex items-center justify-center gap-1.5 bg-primary text-on-primary shadow-[0_4px_12px_rgba(255,75,139,0.25)] transition-all" id="delivery-tab">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">moped</span>
+<span class="font-label-lg text-label-lg font-bold">Delivery</span>
+<span class="font-label-sm text-label-sm bg-white/20 px-1.5 py-0.5 rounded-full text-on-primary">25-35m</span>
+</button>
+<button class="flex-1 py-2.5 px-3 rounded-full flex items-center justify-center gap-1.5 text-on-surface-variant hover:text-on-surface transition-all" id="pickup-tab">
+<span class="material-symbols-outlined text-[18px]">storefront</span>
+<span class="font-label-lg text-label-lg font-bold">Parlor Pickup</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant/80">15m</span>
+</button>
+</div>
+<!-- Address & Freshness Banner -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-[0_4px_16px_-2px_rgba(255,75,139,0.08)] flex flex-col gap-space-sm relative overflow-hidden">
+<div class="absolute -right-4 -top-4 w-20 h-20 bg-secondary-fixed/40 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-start justify-between gap-space-sm relative z-10">
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary mt-0.5 shrink-0">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Delivering to</span>
+<span class="font-title-sm text-title-sm text-on-surface leading-snug">124 Blossom Hill Rd, Apt 4B</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Gate code: #4492 • Leave at door</span>
+</div>
+</div>
+<button class="bg-surface-container-low hover:bg-surface-container text-primary font-label-lg text-label-lg px-3 py-1.5 rounded-full transition-all">
+          Edit
+        </button>
+</div>
+<div class="bg-tertiary-fixed/30 rounded-xl px-3 py-2 flex items-center gap-2 relative z-10">
+<span class="material-symbols-outlined text-[18px] text-tertiary" style="font-variation-settings: 'FILL' 1;">ac_unit</span>
+<span class="font-label-sm text-label-sm text-on-tertiary-container font-semibold">Chilled &amp; Insulated Packaging Guaranteed</span>
+</div>
+</div>
+</section>
+<!-- Cart Items List -->
+<section class="px-margin mt-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md text-on-surface">Your Confections</h2>
+<span class="font-label-sm text-label-sm text-primary font-bold">Edit Details</span>
+</div>
+<!-- Item 1 -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-[0_4px_16px_-2px_rgba(255,75,139,0.08)] flex flex-col gap-space-sm relative">
+<div class="flex gap-space-md items-center">
+<div class="w-20 h-20 rounded-xl overflow-hidden bg-surface-container shrink-0 relative shadow-inner">
+<img class="w-full h-full object-cover" data-alt="Vibrant artisanal bright pink bubblegum gelato scoop garnished with rainbow candy sprinkles and edible shimmer sitting in a soft blush waffle cup studio food photography macro soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJiEKEkdPTSOZXDgae0rRRiiJoZpKcRhUoxuQLda_-tzI4OPXvhhdBf4Ue5KeP5sDCtHmHmRAD-AG60ayViUIyjufNTv32BX-UPIP9DvQ-sAeRGat1RjhhxE4AZThdraRRAdlcB2zR7LsYm5ZfllXf7NmGqVKG9CNsN0FscwDF14HlU61E8ac7yZneRW6bG_SspfopnIvg39hNSPo_2X1ymXPYVUYYjn5LqHk3q7Pv">
+<div class="absolute top-1 left-1 bg-surface-container-highest/90 backdrop-blur-sm rounded-full p-0.5 px-1.5 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[11px] text-primary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-1">
+<h3 class="font-title-sm text-title-sm text-on-surface truncate">Bubblegum Pink Artisan Scoop</h3>
+<button aria-label="Remove item" class="text-on-surface-variant hover:text-error transition-colors p-0.5">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Regular (2 Scoops)</p>
+<div class="flex flex-wrap gap-1 mt-1">
+<span class="font-label-sm text-label-sm bg-surface-container px-2 py-0.5 rounded-full text-on-surface-variant">+ Candy Pops ($1.00)</span>
+<span class="font-label-sm text-label-sm bg-surface-container px-2 py-0.5 rounded-full text-on-surface-variant">+ Sprinkles ($0.50)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-none bg-surface-container-low/50 -mx-space-md -mb-space-md px-space-md py-2.5 rounded-b-lg">
+<span class="font-headline-md text-headline-md text-primary">$8.00</span>
+<div class="flex items-center gap-3 bg-surface-container-lowest shadow-sm rounded-full px-2 py-1">
+<button class="w-6 h-6 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[14px]">remove</span>
+</button>
+<span class="font-label-lg text-label-lg text-on-surface font-bold min-w-[12px] text-center">1</span>
+<button class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center active:scale-90 transition-transform shadow-[0_2px_8px_rgba(255,75,139,0.35)]">
+<span class="material-symbols-outlined text-[14px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-[0_4px_16px_-2px_rgba(255,75,139,0.08)] flex flex-col gap-space-sm relative">
+<div class="flex gap-space-md items-center">
+<div class="w-20 h-20 rounded-xl overflow-hidden bg-surface-container shrink-0 relative shadow-inner">
+<img class="w-full h-full object-cover" data-alt="Sun drenched mango yellow passionfruit artisan gelato cup with crunchy golden waffle crumbs and mint sprig warm glow high-end dessert styling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDucvEoagKj0v56Ey7GSg5BUM4MUIW-CKph7rqfMr3DeevmGygBZWBi-PqZDG4tfvMssTc2DPxwdpNyofyDg_tEdW7gVWqOU2XfycPQ3pEyXjyCw_YyEM-D6emg5DOsGQBVXRuTn9MZQWI44iaThlNv6tRsr9CXA-ucfFrssIhca7X--tNjoyqcSRbTZZnNz6QUIAXc_ri-VAjmUZ4a3ihDET852RpDpNJ-0GoYzyRM">
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-1">
+<h3 class="font-title-sm text-title-sm text-on-surface truncate">Mango Sunshine Gelato Cup</h3>
+<button aria-label="Remove item" class="text-on-surface-variant hover:text-error transition-colors p-0.5">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Regular (2 Scoops)</p>
+<div class="flex flex-wrap gap-1 mt-1">
+<span class="font-label-sm text-label-sm bg-surface-container px-2 py-0.5 rounded-full text-on-surface-variant">+ Waffle Bits ($0.75)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-none bg-surface-container-low/50 -mx-space-md -mb-space-md px-space-md py-2.5 rounded-b-lg">
+<span class="font-headline-md text-headline-md text-primary">$7.25</span>
+<div class="flex items-center gap-3 bg-surface-container-lowest shadow-sm rounded-full px-2 py-1">
+<button class="w-6 h-6 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[14px]">remove</span>
+</button>
+<span class="font-label-lg text-label-lg text-on-surface font-bold min-w-[12px] text-center">1</span>
+<button class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center active:scale-90 transition-transform shadow-[0_2px_8px_rgba(255,75,139,0.35)]">
+<span class="material-symbols-outlined text-[14px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Sweet Add-ons Carousel -->
+<section class="mt-space-lg flex flex-col gap-space-sm">
+<div class="px-margin flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Pair with your order</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Recommended</span>
+</div>
+<!-- Horizontal Snap Scroll Strip -->
+<div class="flex gap-space-sm overflow-x-auto px-margin pb-2 pt-1 no-scrollbar">
+<!-- Upsell 1 -->
+<div class="bg-surface-container-lowest rounded-lg p-3 min-w-[170px] max-w-[170px] flex flex-col justify-between shadow-[0_4px_16px_-2px_rgba(255,75,139,0.08)] shrink-0">
+<div class="w-full h-24 rounded-lg overflow-hidden bg-surface-container mb-2 relative">
+<img class="w-full h-full object-cover" data-alt="Artisanal rolled crispy waffle cones trio with golden waffle grid pattern fresh baked sweet pastry on pastel pink studio surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6Au2oXbR60jKpOZU13oWRcVDGejwJkVjzPT42MVRI4TTw9xH-yE69K7Dv33lIN9ZKYsHR0BVp8oK-o7NvUi8FmDQ82Oe039GUtVYDIS99Z8fvOcNuFgnQ6oA0r7ylB3F2-KzneDkDfvs4iH49StjVLPO1HWCScflk2kTcOkNuqXRElH6GyLaaJ3OCgguCKcSTYjMYTbJZrwrvftY9l-q1Nq1stWDCRU5igYan3Rdi">
+<span class="absolute top-1 left-1 bg-surface-container-lowest/90 backdrop-blur-sm text-secondary font-label-sm text-label-sm px-1.5 py-0.5 rounded-full font-bold">Freshly Baked</span>
+</div>
+<h4 class="font-title-sm text-title-sm text-on-surface truncate">Waffle Cone Trio</h4>
+<span class="font-body-md text-body-md text-on-surface-variant mb-2">+$2.50</span>
+<button class="w-full py-1.5 bg-surface-container hover:bg-primary-container hover:text-on-primary text-primary rounded-full font-label-lg text-label-lg flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Add</span>
+</button>
+</div>
+<!-- Upsell 2 -->
+<div class="bg-surface-container-lowest rounded-lg p-3 min-w-[170px] max-w-[170px] flex flex-col justify-between shadow-[0_4px_16px_-2px_rgba(255,75,139,0.08)] shrink-0">
+<div class="w-full h-24 rounded-lg overflow-hidden bg-surface-container mb-2 relative">
+<img class="w-full h-full object-cover" data-alt="Warm dark chocolate hot fudge dip cup with silky dripping chocolate swirl dessert topping in ceramic ramekin" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqn8gGkD40HPHSW77KeWB03fsSgIb68g9mVse-RlZAU2gx0sQLYfX3dOw37vGSBfTbOfksUdKHsOiGRWnSG3GeBsmxwzsq67dtpC501dwO-2j6cB_QAS5NW1EuwTdOq29piWSCGdBOsQSaILLBCC0W57TBESGoCQist76gn1GDxAdDRKC08-lvrZ2OIlKNY5HTtv0V_UTXCIzavffP_brce3lujgHBgm7RZUW9wPXZ">
+<span class="absolute top-1 left-1 bg-surface-container-lowest/90 backdrop-blur-sm text-primary font-label-sm text-label-sm px-1.5 py-0.5 rounded-full font-bold">Warm Dip</span>
+</div>
+<h4 class="font-title-sm text-title-sm text-on-surface truncate">Hot Fudge Dip Cup</h4>
+<span class="font-body-md text-body-md text-on-surface-variant mb-2">+$1.50</span>
+<button class="w-full py-1.5 bg-surface-container hover:bg-primary-container hover:text-on-primary text-primary rounded-full font-label-lg text-label-lg flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Add</span>
+</button>
+</div>
+<!-- Upsell 3 -->
+<div class="bg-surface-container-lowest rounded-lg p-3 min-w-[170px] max-w-[170px] flex flex-col justify-between shadow-[0_4px_16px_-2px_rgba(255,75,139,0.08)] shrink-0">
+<div class="w-full h-24 rounded-lg overflow-hidden bg-surface-container mb-2 relative">
+<img class="w-full h-full object-cover" data-alt="Chilled sparkling berry fizz refresher with crushed ice raspberries blueberries and soda bubbles in clear glass tumbler" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7OF2O0CnfD1CGj2Y5hVuWaX3Mm53ZQqzLgTvlsuvLJFS5KMV64j-yxuIoHMZeotZ4z1qfH52W6PxzaaUmi3YdmzejCNuNV0oLJbtPbcrc9xnOHYuAihxQeZ-EtGV0J0g6GRgBf5Np7XKySmaONoTw3YnTddklMobC658lDJjjoMTF-Ad79in16xzlHdNssCRSBacYqO6E2esOstn4Cxr_fofLjgr_CuppNb6v7jYY">
+<span class="absolute top-1 left-1 bg-surface-container-lowest/90 backdrop-blur-sm text-tertiary font-label-sm text-label-sm px-1.5 py-0.5 rounded-full font-bold">Ice Cold</span>
+</div>
+<h4 class="font-title-sm text-title-sm text-on-surface truncate">Sparkling Berry Fizz</h4>
+<span class="font-body-md text-body-md text-on-surface-variant mb-2">+$3.50</span>
+<button class="w-full py-1.5 bg-surface-container hover:bg-primary-container hover:text-on-primary text-primary rounded-full font-label-lg text-label-lg flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Add</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Promo Code & Loyalty Points -->
+<section class="px-margin mt-space-lg flex flex-col gap-space-sm">
+<!-- Promo Input Field -->
+<div class="bg-surface-container-lowest rounded-full p-1.5 pl-4 flex items-center justify-between shadow-[0_4px_16px_-2px_rgba(255,75,139,0.08)]">
+<div class="flex items-center gap-2 flex-1">
+<span class="material-symbols-outlined text-primary text-[20px]">confirmation_number</span>
+<input aria-label="Promo Code" class="bg-transparent font-title-sm text-title-sm text-on-surface uppercase tracking-wide focus:outline-none w-full" type="text" value="FIRSTSCOOP">
+</div>
+<button class="bg-tertiary-container text-on-tertiary font-label-lg text-label-lg px-4 py-2 rounded-full flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">check</span>
+<span>Applied</span>
+</button>
+</div>
+<!-- Ice Scream Club Points Notification -->
+<div class="bg-gradient-to-r from-surface-container to-secondary-fixed/40 rounded-lg p-3 px-4 flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Ice Scream Club</span>
+<span class="font-label-sm text-label-sm text-on-secondary-container">Earn +35 Sweet Points with this order!</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">chevron_right</span>
+</div>
+</section>
+<!-- Order Summary Card -->
+<section class="px-margin mt-space-lg">
+<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-[0_4px_16px_-2px_rgba(255,75,139,0.08)] flex flex-col gap-space-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Payment Breakdown</h3>
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between font-body-md text-body-md text-on-surface-variant">
+<span>Subtotal (2 Confections)</span>
+<span class="text-on-surface font-semibold">$15.25</span>
+</div>
+<div class="flex items-center justify-between font-body-md text-body-md text-tertiary font-semibold">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">sell</span>
+<span>Promo (FIRSTSCOOP -20%)</span>
+</span>
+<span>-$3.05</span>
+</div>
+<div class="flex items-center justify-between font-body-md text-body-md text-on-surface-variant">
+<span class="flex items-center gap-1">
+<span>Cold-Chain Delivery</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant/70">info</span>
+</span>
+<span class="text-on-surface font-semibold">$2.49</span>
+</div>
+<div class="flex items-center justify-between font-body-md text-body-md text-on-surface-variant">
+<span>Insulated Chiller Thermal Bag</span>
+<span class="text-tertiary font-bold uppercase text-[11px] bg-tertiary-fixed/30 px-2 py-0.5 rounded-full">Free</span>
+</div>
+</div>
+<!-- Courier Tip Selector -->
+<div class="flex flex-col gap-2 pt-2 bg-surface-container-low/40 -mx-space-md px-space-md py-3 rounded-xl">
+<div class="flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-on-surface flex items-center gap-1">
+<span>Delight your courier</span>
+<span class="text-primary text-[14px]">❤</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">100% goes to driver</span>
+</div>
+<div class="grid grid-cols-4 gap-2 mt-1">
+<button class="tip-pill py-2 rounded-full font-label-lg text-label-lg bg-surface-container-lowest text-on-surface transition-all text-center">
+            $1.50
+          </button>
+<button class="tip-pill py-2 rounded-full font-label-lg text-label-lg bg-primary text-on-primary font-bold shadow-[0_4px_12px_rgba(255,75,139,0.3)] transition-all text-center">
+            $2.25
+          </button>
+<button class="tip-pill py-2 rounded-full font-label-lg text-label-lg bg-surface-container-lowest text-on-surface transition-all text-center">
+            $3.00
+          </button>
+<button class="tip-pill py-2 rounded-full font-label-lg text-label-lg bg-surface-container-lowest text-on-surface transition-all text-center">
+            Custom
+          </button>
+</div>
+</div>
+<!-- Final Total Line -->
+<div class="flex items-baseline justify-between pt-1">
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-on-surface">Total Amount</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Taxes included</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-display-hero-mobile text-display-hero-mobile text-primary font-extrabold">$16.94</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Sticky-styled Order Action Trigger & Reassurance -->
+<section class="px-margin mt-space-lg flex flex-col items-center gap-space-sm text-center">
+<button class="w-full h-14 bg-primary-container text-on-primary rounded-full font-headline-md text-headline-md flex items-center justify-between px-6 shadow-[0_8px_24px_rgba(255,75,139,0.35)] active:scale-[0.98] transition-all" id="proceed-checkout-btn">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[24px]">shopping_bag</span>
+<span>Proceed to Checkout</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="font-bold">$16.94</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</div>
+</button>
+<div class="flex items-center justify-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm px-4">
+<span class="material-symbols-outlined text-tertiary text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span>Chilled delivery guarantee: 100% frozen on arrival or free scoop.</span>
+</div>
+</section>
+</div>
+<script>
+  // Simple interactive tipping selection feedback
+  document.querySelectorAll('.tip-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tip-pill').forEach(b => {
+        b.className = 'tip-pill py-2 rounded-full font-label-lg text-label-lg bg-surface-container-lowest text-on-surface transition-all text-center';
+      });
+      btn.className = 'tip-pill py-2 rounded-full font-label-lg text-label-lg bg-primary text-on-primary font-bold shadow-[0_4px_12px_rgba(255,75,139,0.3)] transition-all text-center';
+    });
+  });
+
+  // Fulfillment selector toggle
+  const deliveryTab = document.getElementById('delivery-tab');
+  const pickupTab = document.getElementById('pickup-tab');
+  if (deliveryTab && pickupTab) {
+    deliveryTab.addEventListener('click', () => {
+      deliveryTab.className = 'flex-1 py-2.5 px-3 rounded-full flex items-center justify-center gap-1.5 bg-primary text-on-primary shadow-[0_4px_12px_rgba(255,75,139,0.25)] transition-all';
+      pickupTab.className = 'flex-1 py-2.5 px-3 rounded-full flex items-center justify-center gap-1.5 text-on-surface-variant hover:text-on-surface transition-all';
+    });
+    pickupTab.addEventListener('click', () => {
+      pickupTab.className = 'flex-1 py-2.5 px-3 rounded-full flex items-center justify-center gap-1.5 bg-primary text-on-primary shadow-[0_4px_12px_rgba(255,75,139,0.25)] transition-all';
+      deliveryTab.className = 'flex-1 py-2.5 px-3 rounded-full flex items-center justify-center gap-1.5 text-on-surface-variant hover:text-on-surface transition-all';
+    });
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-4px_24px_-4px_rgba(255,75,139,0.15)]" data-active-classes="text-primary font-bold"><div class="flex justify-around items-center h-20 px-space-sm"><a class="flex flex-col items-center justify-center gap-space-xs w-16 h-12 rounded-full text-on-surface-variant transition-all" data-path="home" href="#"><span class="material-symbols-outlined text-[24px]">home</span><span class="font-label-sm text-label-sm">Home</span></a><a class="flex flex-col items-center justify-center gap-space-xs w-16 h-12 rounded-full text-on-surface-variant transition-all" data-path="menu" href="#"><span class="material-symbols-outlined text-[24px]">storefront</span><span class="font-label-sm text-label-sm">Menu</span></a><a class="flex flex-col items-center justify-center gap-space-xs w-16 h-12 rounded-full text-on-surface-variant transition-all" data-path="rewards" href="#"><span class="material-symbols-outlined text-[24px]">loyalty</span><span class="font-label-sm text-label-sm">Rewards</span></a><a class="flex flex-col items-center justify-center gap-space-xs w-16 h-12 rounded-full text-on-surface-variant transition-all" data-path="profile" href="#"><span class="material-symbols-outlined text-[24px]">account_circle</span><span class="font-label-sm text-label-sm">Profile</span></a></div></nav>
+
+<!-- Checkout Confirmation Modal Bottom Sheet -->
+<div id="checkout-modal-backdrop" class="fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-sm transition-opacity duration-300 opacity-0 pointer-events-none flex items-end justify-center">
+  <div id="checkout-modal-sheet" class="w-full max-w-lg bg-surface-container-lowest rounded-t-[2.5rem] shadow-[0_-8px_32px_rgba(39,23,30,0.18)] max-h-[90vh] overflow-y-auto no-scrollbar transform translate-y-full transition-transform duration-300 ease-out flex flex-col p-6 pb-10 gap-5 relative border-t border-outline-variant/30">
+    <!-- Drag Handle -->
+    <div class="w-12 h-1.5 bg-outline-variant/70 rounded-full mx-auto -mt-2 mb-1"></div>
+    
+    <!-- Header with Close Button -->
+    <div class="flex items-center justify-between">
+      <div class="flex flex-col">
+        <div class="flex items-center gap-2">
+          <h3 class="font-headline-md text-headline-md text-on-surface font-extrabold">Confirm Your Order</h3>
+        </div>
+        <div class="flex items-center gap-1.5 text-tertiary mt-0.5">
+          <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">ac_unit</span>
+          <span class="font-label-sm text-label-sm font-bold tracking-tight text-on-tertiary-container">Chilled &amp; Insulated Packaging Active</span>
+        </div>
+      </div>
+      <button id="close-modal-btn" aria-label="Close confirmation" class="w-9 h-9 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+
+    <!-- Delivery & ETA Info Box -->
+    <div class="bg-surface-container-low/60 rounded-2xl p-4 flex items-start justify-between border border-outline-variant/20 gap-3">
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5">
+          <span class="material-symbols-outlined text-[20px]">moped</span>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <span class="font-title-sm text-title-sm text-on-surface font-bold">124 Blossom Hill Rd, Apt 4B</span>
+          </div>
+          <span class="font-body-md text-body-md text-on-surface-variant">Gate: #4492 • Leave at front door</span>
+        </div>
+      </div>
+      <span class="bg-surface-container-highest text-primary font-label-sm text-label-sm font-bold px-2.5 py-1 rounded-full whitespace-nowrap shrink-0">25-35 min</span>
+    </div>
+
+    <!-- Payment Method Selector -->
+    <div class="bg-surface-container-low/60 rounded-2xl p-3.5 px-4 flex items-center justify-between border border-outline-variant/20">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface font-bold text-[14px] shrink-0 shadow-sm">
+          <span class="material-symbols-outlined text-[20px] text-primary">credit_card</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-label-lg text-label-lg text-on-surface font-bold flex items-center gap-1.5">
+            Apple Pay / Mastercard
+            <span class="bg-tertiary-fixed/30 text-on-tertiary-container font-label-sm text-[10px] px-1.5 py-0.2 rounded font-bold uppercase">Default</span>
+          </span>
+          <span class="font-body-md text-body-md text-on-surface-variant">Ending in •••• 4242</span>
+        </div>
+      </div>
+      <button class="text-primary hover:underline font-label-lg text-label-lg font-bold px-2 py-1">Edit</button>
+    </div>
+
+    <!-- Order Items Recap List -->
+    <div class="flex flex-col gap-2.5 bg-surface-container-low/40 rounded-2xl p-4 border border-outline-variant/15">
+      <div class="flex items-center justify-between text-on-surface-variant font-label-sm uppercase tracking-wide font-bold pb-1 border-b border-outline-variant/20">
+        <span>Bag Items (2)</span>
+        <span>Subtotal</span>
+      </div>
+      <div class="flex items-center justify-between font-body-md text-on-surface">
+        <span class="truncate max-w-[220px]">1× Bubblegum Pink Artisan (2 Scoops)</span>
+        <span class="font-semibold">$8.00</span>
+      </div>
+      <div class="flex items-center justify-between font-body-md text-on-surface">
+        <span class="truncate max-w-[220px]">1× Mango Sunshine Gelato Cup</span>
+        <span class="font-semibold">$7.25</span>
+      </div>
+      <div class="flex items-center justify-between font-body-md text-tertiary font-semibold pt-1 border-t border-outline-variant/20">
+        <span>Discount (FIRSTSCOOP -20%)</span>
+        <span>-$3.05</span>
+      </div>
+      <div class="flex items-center justify-between font-body-md text-on-surface-variant">
+        <span>Delivery &amp; Courier Tip</span>
+        <span class="font-semibold text-on-surface">$4.74</span>
+      </div>
+      <div class="flex items-center justify-between pt-2 border-t border-outline-variant/25">
+        <span class="font-headline-md text-headline-md text-on-surface font-bold">Total Due</span>
+        <span class="font-headline-lg text-headline-lg text-primary font-extrabold">$16.94</span>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex flex-col gap-2.5 mt-1">
+      <button id="confirm-place-order-btn" class="w-full h-14 bg-primary text-on-primary rounded-full font-headline-md text-headline-md flex items-center justify-center gap-2 shadow-[0_8px_24px_rgba(255,75,139,0.35)] active:scale-[0.98] transition-all hover:bg-primary-container">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">icecream</span>
+        <span id="place-order-text" class="font-bold">Place Order • $16.94</span>
+      </button>
+      <button id="cancel-modal-btn" class="w-full py-2.5 text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg font-bold rounded-full transition-colors text-center">
+        Back to Bag
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const openBtn = document.getElementById('proceed-checkout-btn');
+  const modalBackdrop = document.getElementById('checkout-modal-backdrop');
+  const modalSheet = document.getElementById('checkout-modal-sheet');
+  const closeBtn = document.getElementById('close-modal-btn');
+  const cancelBtn = document.getElementById('cancel-modal-btn');
+  const placeOrderBtn = document.getElementById('confirm-place-order-btn');
+  const placeOrderText = document.getElementById('place-order-text');
+
+  function openModal() {
+    if (!modalBackdrop || !modalSheet) return;
+    modalBackdrop.classList.remove('pointer-events-none', 'opacity-0');
+    modalBackdrop.classList.add('opacity-100');
+    modalSheet.classList.remove('translate-y-full');
+    modalSheet.classList.add('translate-y-0');
+  }
+
+  function closeModal() {
+    if (!modalBackdrop || !modalSheet) return;
+    modalBackdrop.classList.add('opacity-0', 'pointer-events-none');
+    modalBackdrop.classList.remove('opacity-100');
+    modalSheet.classList.add('translate-y-full');
+    modalSheet.classList.remove('translate-y-0');
+  }
+
+  if (openBtn) {
+    openBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal();
+    });
+  }
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+
+  if (modalBackdrop) {
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+  }
+
+  if (placeOrderBtn) {
+    placeOrderBtn.addEventListener('click', () => {
+      placeOrderBtn.disabled = true;
+      placeOrderBtn.classList.add('opacity-90');
+      if (placeOrderText) {
+        placeOrderText.innerHTML = 'Churning your order... 🍦';
+      }
+      setTimeout(() => {
+        if (placeOrderText) {
+          placeOrderText.innerHTML = 'Order Confirmed! 🎉';
+        }
+        placeOrderBtn.classList.remove('bg-primary', 'hover:bg-primary-container');
+        placeOrderBtn.classList.add('bg-tertiary-container');
+        setTimeout(() => {
+          closeModal();
+          placeOrderBtn.disabled = false;
+          placeOrderBtn.classList.remove('bg-tertiary-container', 'opacity-90');
+          placeOrderBtn.classList.add('bg-primary');
+          if (placeOrderText) placeOrderText.innerHTML = 'Place Order • $16.94';
+        }, 1500);
+      }, 1200);
+    });
+  }
+})();
+</script></body></html>
