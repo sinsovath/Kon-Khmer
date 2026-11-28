@@ -87,6 +87,7 @@ fun HomeScreen(
   onOrderSpotlightClick: () -> Unit,
   onPromoBannerClick: () -> Unit,
   onTrackActiveOrderClick: () -> Unit,
+  onOpenFullMenu: () -> Unit = {},
   modifier: Modifier = Modifier,
 ) {
   val extended = MaterialTheme.iceScreamColors
@@ -94,7 +95,7 @@ fun HomeScreen(
 
   LazyColumn(
     modifier = modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface),
-    contentPadding = PaddingValues(top = 12.dp, bottom = 24.dp),
+    contentPadding = PaddingValues(top = 12.dp, bottom = 96.dp),
     verticalArrangement = Arrangement.spacedBy(14.dp),
   ) {
     // Search & Filter Bar
@@ -427,12 +428,12 @@ fun HomeScreen(
           verticalAlignment = Alignment.CenterVertically,
           modifier =
             Modifier.clip(CircleShape)
-              .clickable { showAllMenu = !showAllMenu }
+              .clickable(onClick = onOpenFullMenu)
               .padding(horizontal = 8.dp, vertical = 6.dp)
               .testTag("btn_see_all"),
         ) {
           Text(
-            text = if (showAllMenu) "Carousel" else "See All",
+            text = "Full Menu",
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary,

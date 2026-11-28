@@ -8,6 +8,14 @@ enum class FlavorCategory(val label: String) {
   VEGAN("Vegan"),
 }
 
+enum class MenuFilterCategory(val label: String) {
+  ALL("All"),
+  DAIRY_FREE("Dairy-Free"),
+  CLASSIC("Classic"),
+  SEASONAL("Seasonal"),
+  SIGNATURES("Signatures"),
+}
+
 enum class ScoopSize(val label: String, val subtitle: String, val priceDelta: Double) {
   SMALL("Small", "1 Scoop", -2.00),
   REGULAR("Regular", "2 Scoops", 0.0),
@@ -33,6 +41,7 @@ data class FlavorProduct(
   val basePrice: Double,
   val imageUrl: String,
   val category: FlavorCategory,
+  val menuCollections: Set<MenuFilterCategory> = setOf(MenuFilterCategory.CLASSIC),
   val badge: String? = null,
   val calories: Int = 420,
   val aromaNote: String = "Crispy Pop & Velvety Swirl",
@@ -162,3 +171,26 @@ data class UserProfile(
   val avatarUrl: String,
   val isSignedIn: Boolean = false,
 )
+
+data class OrderHistoryItem(
+  val productId: String,
+  val name: String,
+  val sizeLabel: String,
+  val toppingsSummary: String,
+  val quantity: Int,
+  val totalPrice: Double,
+  val imageUrl: String,
+)
+
+data class OrderHistoryEntry(
+  val id: String,
+  val orderNumber: String,
+  val orderDate: String,
+  val parlorName: String,
+  val fulfillmentLabel: String,
+  val status: String,
+  val items: List<OrderHistoryItem>,
+  val totalCost: Double,
+  val pointsEarned: Int,
+)
+

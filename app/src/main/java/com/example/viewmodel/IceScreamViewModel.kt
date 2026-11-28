@@ -3,7 +3,10 @@ package com.example.viewmodel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.data.AiRepository
+import com.example.data.ChatMessage
 import com.example.data.IceScreamData
+import com.example.data.PlaceholderAiRepository
 import com.example.data.UserPreferencesStore
 import com.example.model.ActiveOrder
 import com.example.model.CartItem
@@ -11,6 +14,9 @@ import com.example.model.ClubBadge
 import com.example.model.FlavorCategory
 import com.example.model.FlavorProduct
 import com.example.model.FulfillmentMode
+import com.example.model.MenuFilterCategory
+import com.example.model.OrderHistoryEntry
+import com.example.model.OrderHistoryItem
 import com.example.model.ParlorFilter
 import com.example.model.ParlorLocation
 import com.example.model.RewardItem
@@ -18,6 +24,8 @@ import com.example.model.ScoopSize
 import com.example.model.ToppingOption
 import com.example.model.UpsellItem
 import com.example.model.UserProfile
+import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.Locale
 import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,7 +38,9 @@ data class IceScreamUiState(
   val profile: UserProfile = IceScreamData.defaultUserProfile,
   val flavors: List<FlavorProduct> = IceScreamData.flavors,
   val selectedCategory: FlavorCategory = FlavorCategory.ALL,
+  val selectedMenuFilter: MenuFilterCategory = MenuFilterCategory.ALL,
   val searchQuery: String = "",
+  val menuSearchQuery: String = "",
   val favoriteIds: Set<String> = setOf("bubblegum_pink"),
   val cartItems: List<CartItem> = IceScreamData.initialCartItems,
   val fulfillmentMode: FulfillmentMode = FulfillmentMode.DELIVERY,
@@ -43,6 +53,7 @@ data class IceScreamUiState(
   val paymentMethodLabel: String = "Apple Pay / Mastercard",
   val paymentLastFour: String = "•••• 4242",
   val activeOrder: ActiveOrder = IceScreamData.defaultActiveOrder,
+  val orderHistory: List<OrderHistoryEntry> = IceScreamData.initialOrderHistory,
   val parlors: List<ParlorLocation> = IceScreamData.parlors,
   val parlorSearchQuery: String = "",
   val selectedParlorFilter: ParlorFilter = ParlorFilter.ALL,
@@ -53,6 +64,8 @@ data class IceScreamUiState(
   val redeemedRewardIds: Set<String> = emptySet(),
   val badges: List<ClubBadge> = IceScreamData.badges,
   val wheelClaimed: Boolean = false,
+  val chatMessages: List<ChatMessage> = initialConciergeMessages,
+  val isChatLoading: Boolean = false,
   val toastMessage: String? = null,
 ) {
   val filteredFlavors: List<FlavorProduct>
@@ -72,6 +85,23 @@ data class IceScreamUiState(
             it.subtitle.lowercase(Locale.US).contains(query) ||
             it.description.lowercase(Locale.US).contains(query)
         }
+      }
+    }
+
+  val menuFilteredFlavors: List<FlavorProduct>
+    get() {
+      val byFilter =
+        when (selectedMenuFilter) {
+          MenuFilterCategory.ALL -> flavors
+          MenuFilterCategory.DAIRY_FREE ->
+            flavors.filter { it.isVegan || MenuFilterCategory.DAIRY_FREE in it.menuCollections }
+          else -> flavors.filter { selectedMenuFilter in it.menuCollections }
+        }
+      val query = menuSearchQuery.trim().lowercase(Locale.US)
+      return if (query.isEmpty()) {
+        byFilter
+      } else {
+        byFilter.filter { it.name.lowercase(Locale.US).contains(query) }
       }
     }
 
@@ -120,14 +150,43 @@ data class IceScreamUiState(
 
 class IceScreamViewModel(application: Application) : AndroidViewModel(application) {
   private val prefsStore = UserPreferencesStore(application.applicationContext)
+  private val aiRepository: AiRepository = PlaceholderAiRepository()
 
   private val _uiState = MutableStateFlow(IceScreamUiState())
   val uiState: StateFlow<IceScreamUiState> = _uiState.asStateFlow()
+
+  private var hasHydratedCart = false
+  private var hasCartMutation = false
+  private var hasHydratedHistory = false
+  private var hasHistoryMutation = false
 
   init {
     viewModelScope.launch {
       prefsStore.prefsFlow.collect { stored ->
         _uiState.update { state ->
+          val resolvedCart =
+            if (!hasHydratedCart && !hasCartMutation) {
+              hasHydratedCart = true
+              stored.persistedCartItems ?: state.cartItems
+            } else {
+              state.cartItems
+            }
+          val resolvedHistory =
+            if (!hasHydratedHistory && !hasHistoryMutation) {
+              hasHydratedHistory = true
+              stored.persistedOrderHistory ?: state.orderHistory
+            } else {
+              state.orderHistory
+            }
+          val resolvedMode =
+            if (!hasCartMutation) stored.fulfillmentMode else state.fulfillmentMode
+          val resolvedPromo =
+            if (!hasCartMutation) stored.promoCode else state.promoCodeInput
+          val resolvedPromoApplied =
+            if (!hasCartMutation) stored.promoApplied else state.promoApplied
+          val resolvedTip =
+            if (!hasCartMutation) stored.tipAmount else state.selectedTipAmount
+
           state.copy(
             profile =
               state.profile.copy(
@@ -140,9 +199,33 @@ class IceScreamViewModel(application: Application) : AndroidViewModel(applicatio
             favoriteIds = stored.favoriteIds,
             selectedParlorId = stored.selectedParlorId,
             wheelClaimed = stored.wheelClaimed,
+            cartItems = resolvedCart,
+            orderHistory = resolvedHistory,
+            fulfillmentMode = resolvedMode,
+            promoCodeInput = resolvedPromo,
+            promoApplied = resolvedPromoApplied,
+            selectedTipAmount = resolvedTip,
           )
         }
       }
+    }
+  }
+
+  private fun persistCart(items: List<CartItem>) {
+    hasCartMutation = true
+    viewModelScope.launch { prefsStore.saveCartItems(items) }
+  }
+
+  private fun persistCheckoutPrefs() {
+    hasCartMutation = true
+    val state = _uiState.value
+    viewModelScope.launch {
+      prefsStore.saveCheckoutPrefs(
+        fulfillmentMode = state.fulfillmentMode,
+        promoCode = state.promoCodeInput,
+        promoApplied = state.promoApplied,
+        tipAmount = state.selectedTipAmount,
+      )
     }
   }
 
@@ -155,8 +238,16 @@ class IceScreamViewModel(application: Application) : AndroidViewModel(applicatio
     _uiState.update { it.copy(selectedCategory = category) }
   }
 
+  fun selectMenuFilter(filter: MenuFilterCategory) {
+    _uiState.update { it.copy(selectedMenuFilter = filter) }
+  }
+
   fun updateSearchQuery(query: String) {
     _uiState.update { it.copy(searchQuery = query) }
+  }
+
+  fun updateMenuSearchQuery(query: String) {
+    _uiState.update { it.copy(menuSearchQuery = query) }
   }
 
   fun toggleFavorite(productId: String) {
@@ -204,6 +295,7 @@ class IceScreamViewModel(application: Application) : AndroidViewModel(applicatio
         toastMessage = "${product.name} ($unitPriceFormatted) added to bag!",
       )
     }
+    persistCart(_uiState.value.cartItems)
   }
 
   fun addUpsellToCart(upsell: UpsellItem) {
@@ -239,6 +331,7 @@ class IceScreamViewModel(application: Application) : AndroidViewModel(applicatio
         toastMessage = "${upsell.name} (+${formatPrice(upsell.price)}) added!",
       )
     }
+    persistCart(_uiState.value.cartItems)
   }
 
   fun incrementCartItem(itemId: String) {
@@ -251,6 +344,7 @@ class IceScreamViewModel(application: Application) : AndroidViewModel(applicatio
           }
       )
     }
+    persistCart(_uiState.value.cartItems)
   }
 
   fun decrementCartItem(itemId: String) {
@@ -264,22 +358,26 @@ class IceScreamViewModel(application: Application) : AndroidViewModel(applicatio
           }
       )
     }
+    persistCart(_uiState.value.cartItems)
   }
 
   fun removeCartItem(itemId: String) {
     _uiState.update { state ->
       state.copy(cartItems = state.cartItems.filterNot { it.id == itemId })
     }
+    persistCart(_uiState.value.cartItems)
   }
 
   fun clearCart() {
     _uiState.update {
       it.copy(cartItems = emptyList(), toastMessage = "Your Sweet Bag was cleared")
     }
+    persistCart(emptyList())
   }
 
   fun setFulfillmentMode(mode: FulfillmentMode) {
     _uiState.update { it.copy(fulfillmentMode = mode) }
+    persistCheckoutPrefs()
   }
 
   fun updateDeliveryAddress(address: String, notes: String) {
@@ -294,6 +392,7 @@ class IceScreamViewModel(application: Application) : AndroidViewModel(applicatio
 
   fun updatePromoCode(code: String) {
     _uiState.update { it.copy(promoCodeInput = code, promoApplied = false) }
+    persistCheckoutPrefs()
   }
 
   fun applyPromoCode() {
@@ -306,6 +405,7 @@ class IceScreamViewModel(application: Application) : AndroidViewModel(applicatio
           toastMessage = "Promo $clean applied!",
         )
       }
+      persistCheckoutPrefs()
     } else {
       _uiState.update {
         it.copy(
@@ -313,6 +413,7 @@ class IceScreamViewModel(application: Application) : AndroidViewModel(applicatio
           toastMessage = "Try FIRSTSCOOP (20% off) or SWEETEMMA ($5 off)",
         )
       }
+      persistCheckoutPrefs()
     }
   }
 
@@ -320,6 +421,7 @@ class IceScreamViewModel(application: Application) : AndroidViewModel(applicatio
     _uiState.update {
       it.copy(selectedTipAmount = amount.coerceAtLeast(0.0), isCustomTipSelected = isCustom)
     }
+    persistCheckoutPrefs()
   }
 
   fun placeOrder(): ActiveOrder {
@@ -327,7 +429,9 @@ class IceScreamViewModel(application: Application) : AndroidViewModel(applicatio
     val earned = state.earnedPointsEstimate
     val selectedParlor =
       state.parlors.firstOrNull { it.id == state.selectedParlorId } ?: state.parlors.first()
-    val newOrderNumber = "Order #IS-${(8925..9980).random()} • In Transit"
+    val orderTotalPaid = if (state.cartItems.isNotEmpty()) state.grandTotal else 16.94
+    val orderNumberShort = "Order #IS-${(8925..9980).random()}"
+    val newOrderNumber = "$orderNumberShort • In Transit"
     val orderItems =
       if (state.cartItems.isNotEmpty()) state.cartItems else IceScreamData.initialCartItems
 
@@ -338,22 +442,92 @@ class IceScreamViewModel(application: Application) : AndroidViewModel(applicatio
         parlorPinLabel = selectedParlor.name.take(12),
         destinationShortLabel = state.deliveryAddress.substringBefore(","),
         items = orderItems,
-        totalPaid = if (state.cartItems.isNotEmpty()) state.grandTotal else 16.94,
+        totalPaid = orderTotalPaid,
         paymentMethod = "Apple Pay",
         pointsEarned = earned,
       )
 
+    val formattedDate = SimpleDateFormat("MMM dd, yyyy • h:mm a", Locale.US).format(Date())
+    val historyEntry =
+      OrderHistoryEntry(
+        id = "hist_${System.currentTimeMillis()}",
+        orderNumber = orderNumberShort,
+        orderDate = formattedDate,
+        parlorName = selectedParlor.name,
+        fulfillmentLabel =
+          if (state.fulfillmentMode == FulfillmentMode.DELIVERY) "Cold-Pod Delivery"
+          else "Parlor Pick-Up",
+        status =
+          if (state.fulfillmentMode == FulfillmentMode.DELIVERY) "In Transit"
+          else "Preparing Pick-Up",
+        items =
+          orderItems.map { item ->
+            OrderHistoryItem(
+              productId = item.product.id,
+              name = item.product.name,
+              sizeLabel = "${item.size.label} (${item.size.subtitle})",
+              toppingsSummary =
+                if (item.toppings.isEmpty()) "No extra toppings"
+                else item.toppings.joinToString(", ") { it.name },
+              quantity = item.quantity,
+              totalPrice = item.totalPrice,
+              imageUrl = item.product.imageUrl,
+            )
+          },
+        totalCost = orderTotalPaid,
+        pointsEarned = earned,
+      )
+
+    val updatedHistory = listOf(historyEntry) + state.orderHistory
     val updatedPoints = state.profile.sweetPoints + earned
+    hasHistoryMutation = true
     _uiState.update {
       it.copy(
         activeOrder = newOrder,
+        orderHistory = updatedHistory,
         cartItems = emptyList(),
         profile = it.profile.copy(sweetPoints = updatedPoints),
         toastMessage = "Order confirmed! +$earned Sweet Points earned!",
       )
     }
-    viewModelScope.launch { prefsStore.setSweetPoints(updatedPoints) }
+    persistCart(emptyList())
+    viewModelScope.launch {
+      prefsStore.setSweetPoints(updatedPoints)
+      prefsStore.saveOrderHistory(updatedHistory)
+    }
     return newOrder
+  }
+
+  fun reorderFromHistory(entry: OrderHistoryEntry) {
+    val restoredItems =
+      entry.items.mapIndexed { idx, historyItem ->
+        val product =
+          _uiState.value.flavors.firstOrNull { it.id == historyItem.productId }
+            ?: FlavorProduct(
+              id = historyItem.productId,
+              name = historyItem.name,
+              subtitle = historyItem.sizeLabel,
+              description = "Reordered favorite from Ice Scream.",
+              basePrice = (historyItem.totalPrice / historyItem.quantity.coerceAtLeast(1)),
+              imageUrl = historyItem.imageUrl,
+              category = FlavorCategory.SUNDAES,
+            )
+        CartItem(
+          id = "reorder_${System.currentTimeMillis()}_${idx}_${product.id}",
+          product = product,
+          size = ScoopSize.REGULAR,
+          toppings = emptyList(),
+          quantity = historyItem.quantity,
+        )
+      }
+    _uiState.update { state ->
+      val updated = state.cartItems + restoredItems
+      state.copy(
+        cartItems = updated,
+        toastMessage = "${entry.orderNumber} added back to your Sweet Bag!",
+      )
+    }
+    persistCart(_uiState.value.cartItems)
   }
 
   fun completeSignUp(name: String, email: String, phone: String) {
@@ -440,6 +614,42 @@ class IceScreamViewModel(application: Application) : AndroidViewModel(applicatio
     viewModelScope.launch { prefsStore.setSelectedParlor(parlor.id) }
   }
 
+  fun sendChatMessage(text: String) {
+    val clean = text.trim()
+    if (clean.isEmpty() || _uiState.value.isChatLoading) return
+
+    val userMsg =
+      ChatMessage(
+        id = "msg_u_${System.currentTimeMillis()}",
+        isUser = true,
+        text = clean,
+      )
+    val historyBeforeReply = _uiState.value.chatMessages + userMsg
+    _uiState.update { it.copy(chatMessages = historyBeforeReply, isChatLoading = true) }
+
+    viewModelScope.launch {
+      val result = aiRepository.sendMessage(historyBeforeReply, clean)
+      val replyText =
+        result.getOrElse {
+          "[Sample Response] Unable to generate a sample reply right now."
+        }
+      val botMsg =
+        ChatMessage(
+          id = "msg_b_${System.currentTimeMillis()}",
+          isUser = false,
+          text = replyText,
+          isPlaceholderSample = true,
+        )
+      _uiState.update {
+        it.copy(chatMessages = it.chatMessages + botMsg, isChatLoading = false)
+      }
+    }
+  }
+
+  fun clearChat() {
+    _uiState.update { it.copy(chatMessages = initialConciergeMessages, isChatLoading = false) }
+  }
+
   fun showToast(message: String) {
     _uiState.update { it.copy(toastMessage = message) }
   }
@@ -448,6 +658,17 @@ class IceScreamViewModel(application: Application) : AndroidViewModel(applicatio
     _uiState.update { it.copy(toastMessage = null) }
   }
 }
+
+private val initialConciergeMessages =
+  listOf(
+    ChatMessage(
+      id = "msg_welcome",
+      isUser = false,
+      text =
+        "[Sample Response] Hi! I'm your Ice Scream Scoop Concierge. Ask me about dairy-free flavors, pairings, or open parlors nearby!",
+      isPlaceholderSample = true,
+    )
+  )
 
 fun formatPrice(amount: Double): String {
   return String.format(Locale.US, "$%.2f", amount)

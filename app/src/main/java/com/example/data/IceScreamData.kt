@@ -6,6 +6,9 @@ import com.example.model.ClubBadge
 import com.example.model.FlavorCategory
 import com.example.model.FlavorProduct
 import com.example.model.IngredientItem
+import com.example.model.MenuFilterCategory
+import com.example.model.OrderHistoryEntry
+import com.example.model.OrderHistoryItem
 import com.example.model.OrderStep
 import com.example.model.ParlorFilter
 import com.example.model.ParlorLocation
@@ -95,6 +98,7 @@ object IceScreamData {
       basePrice = 6.50,
       imageUrl = IceScreamImages.DETAIL_BUBBLEGUM_PINK,
       category = FlavorCategory.SUNDAES,
+      menuCollections = setOf(MenuFilterCategory.CLASSIC, MenuFilterCategory.SIGNATURES),
       badge = "Popular",
       calories = 420,
       aromaNote = "Crispy Pop & Velvety Swirl",
@@ -111,6 +115,7 @@ object IceScreamData {
       basePrice = 6.50,
       imageUrl = IceScreamImages.CARD_MANGO_SUNSHINE,
       category = FlavorCategory.VEGAN,
+      menuCollections = setOf(MenuFilterCategory.DAIRY_FREE, MenuFilterCategory.SEASONAL),
       badge = "Dairy-Free",
       calories = 310,
       aromaNote = "Bright Tropical & Zesty Smooth",
@@ -135,6 +140,7 @@ object IceScreamData {
       basePrice = 6.50,
       imageUrl = IceScreamImages.CARD_MINT_CHOCOLATE,
       category = FlavorCategory.PINTS,
+      menuCollections = setOf(MenuFilterCategory.CLASSIC),
       badge = "Crisp",
       calories = 390,
       aromaNote = "Cool Mint & Snappy Cocoa",
@@ -159,6 +165,7 @@ object IceScreamData {
       basePrice = 7.00,
       imageUrl = IceScreamImages.CARD_BERRY_SWIRL,
       category = FlavorCategory.SUNDAES,
+      menuCollections = setOf(MenuFilterCategory.SEASONAL, MenuFilterCategory.SIGNATURES),
       badge = "Chef's Pick",
       calories = 450,
       aromaNote = "Tangy Compote & Buttery Crumble",
@@ -175,6 +182,7 @@ object IceScreamData {
       basePrice = 7.50,
       imageUrl = IceScreamImages.PROMO_STRAWBERRY_SCOOP,
       category = FlavorCategory.SUNDAES,
+      menuCollections = setOf(MenuFilterCategory.SEASONAL, MenuFilterCategory.CLASSIC),
       badge = "New",
       calories = 460,
       aromaNote = "Warm Waffle & Sweet Berry",
@@ -190,6 +198,7 @@ object IceScreamData {
       basePrice = 6.75,
       imageUrl = IceScreamImages.UPSELL_BERRY_FIZZ,
       category = FlavorCategory.SHAKES,
+      menuCollections = setOf(MenuFilterCategory.DAIRY_FREE, MenuFilterCategory.SEASONAL),
       badge = "Chilled",
       calories = 340,
       aromaNote = "Fizzy Berry & Silky Frost",
@@ -205,6 +214,7 @@ object IceScreamData {
       basePrice = 9.50,
       imageUrl = IceScreamImages.REWARD_PINT,
       category = FlavorCategory.PINTS,
+      menuCollections = setOf(MenuFilterCategory.CLASSIC, MenuFilterCategory.SIGNATURES),
       badge = "Takeaway",
       calories = 780,
       aromaNote = "Double-Churned Velvet Pint",
@@ -440,6 +450,102 @@ object IceScreamData {
     totalPaid = 16.94,
     paymentMethod = "Apple Pay",
     pointsEarned = 35,
+  )
+
+  val initialOrderHistory = listOf(
+    OrderHistoryEntry(
+      id = "hist_8924",
+      orderNumber = "Order #IS-8924",
+      orderDate = "Nov 28, 2026 • 3:15 PM",
+      parlorName = "Central Parlor & Creamery",
+      fulfillmentLabel = "Cold-Pod Delivery",
+      status = "In Transit",
+      items =
+        listOf(
+          OrderHistoryItem(
+            productId = "bubblegum_pink",
+            name = "Bubblegum Pink",
+            sizeLabel = "Regular (2 Scoops)",
+            toppingsSummary = "Candy Pops, Sprinkles",
+            quantity = 1,
+            totalPrice = 8.00,
+            imageUrl = IceScreamImages.DETAIL_BUBBLEGUM_PINK,
+          ),
+          OrderHistoryItem(
+            productId = "mango_sunshine",
+            name = "Mango Sunshine",
+            sizeLabel = "Regular (2 Scoops)",
+            toppingsSummary = "Waffle Bits",
+            quantity = 1,
+            totalPrice = 7.25,
+            imageUrl = IceScreamImages.CARD_MANGO_SUNSHINE,
+          ),
+        ),
+      totalCost = 16.94,
+      pointsEarned = 34,
+    ),
+    OrderHistoryEntry(
+      id = "hist_8871",
+      orderNumber = "Order #IS-8871",
+      orderDate = "Nov 24, 2026 • 7:40 PM",
+      parlorName = "Sunset Boulevard Scoop Shop",
+      fulfillmentLabel = "Parlor Pick-Up",
+      status = "Picked Up",
+      items =
+        listOf(
+          OrderHistoryItem(
+            productId = "berry_swirl",
+            name = "Berry Swirl",
+            sizeLabel = "Large (3 Scoops)",
+            toppingsSummary = "Waffle Bits, Fudge Drizzle",
+            quantity = 1,
+            totalPrice = 11.00,
+            imageUrl = IceScreamImages.CARD_BERRY_SWIRL,
+          ),
+          OrderHistoryItem(
+            productId = "berry_fizz_shake",
+            name = "Sparkling Berry Shake",
+            sizeLabel = "Regular",
+            toppingsSummary = "No extra toppings",
+            quantity = 2,
+            totalPrice = 13.50,
+            imageUrl = IceScreamImages.UPSELL_BERRY_FIZZ,
+          ),
+        ),
+      totalCost = 24.50,
+      pointsEarned = 49,
+    ),
+    OrderHistoryEntry(
+      id = "hist_8790",
+      orderNumber = "Order #IS-8790",
+      orderDate = "Nov 15, 2026 • 2:20 PM",
+      parlorName = "Central Parlor & Creamery",
+      fulfillmentLabel = "Cold-Pod Delivery",
+      status = "Delivered",
+      items =
+        listOf(
+          OrderHistoryItem(
+            productId = "mint_chocolate",
+            name = "Mint Chocolate",
+            sizeLabel = "Regular (2 Scoops)",
+            toppingsSummary = "Fudge Drizzle",
+            quantity = 1,
+            totalPrice = 7.75,
+            imageUrl = IceScreamImages.CARD_MINT_CHOCOLATE,
+          ),
+          OrderHistoryItem(
+            productId = "signature_pint_pack",
+            name = "Signature Scoopa Pint",
+            sizeLabel = "16oz Hand-Packed",
+            toppingsSummary = "Dry-Ice Sleeve",
+            quantity = 1,
+            totalPrice = 9.50,
+            imageUrl = IceScreamImages.REWARD_PINT,
+          ),
+        ),
+      totalCost = 19.74,
+      pointsEarned = 39,
+    ),
   )
 
   val defaultUserProfile = UserProfile(avatarUrl = IceScreamImages.PROFILE_AVATAR)

@@ -1,5 +1,8 @@
 package com.example.ui.components
 
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -10,11 +13,9 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
@@ -27,14 +28,22 @@ import androidx.compose.material.icons.outlined.LocalShipping
 import androidx.compose.material.icons.outlined.Loyalty
 import androidx.compose.material.icons.outlined.ShoppingBag
 import androidx.compose.material.icons.outlined.Storefront
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -44,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ui.theme.PrimaryContainer
 import com.example.ui.theme.iceScreamColors
+import kotlinx.coroutines.delay
 
 enum class MainTab(
   val route: String,
@@ -66,12 +76,32 @@ fun IceScreamBottomNavBar(
   modifier: Modifier = Modifier,
 ) {
   val extended = MaterialTheme.iceScreamColors
+  var popBadge by remember { mutableStateOf(false) }
+
+  LaunchedEffect(cartItemCount) {
+    if (cartItemCount > 0) {
+      popBadge = true
+      delay(220L)
+      popBadge = false
+    }
+  }
+
+  val badgeScale by
+    animateFloatAsState(
+      targetValue = if (popBadge) 1.22f else 1.0f,
+      animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+      label = "nav_bag_badge_scale",
+    )
 
   Surface(
     modifier =
       modifier
         .fillMaxWidth()
-        .shadow(elevation = 16.dp, ambientColor = PrimaryContainer.copy(alpha = 0.2f), spotColor = PrimaryContainer.copy(alpha = 0.2f)),
+        .shadow(
+          elevation = 16.dp,
+          ambientColor = PrimaryContainer.copy(alpha = 0.2f),
+          spotColor = PrimaryContainer.copy(alpha = 0.2f),
+        ),
     color = MaterialTheme.colorScheme.surface.copy(alpha = 0.96f),
     tonalElevation = 3.dp,
   ) {
@@ -102,33 +132,46 @@ fun IceScreamBottomNavBar(
           Box(
             modifier =
               Modifier.clip(RoundedCornerShape(16.dp))
-                .background(if (selected) extended.primaryFixed.copy(alpha = 0.65f) else Color.Transparent)
+                .background(
+                  if (selected) extended.primaryFixed.copy(alpha = 0.65f) else Color.Transparent
+                )
                 .padding(horizontal = 12.dp, vertical = 4.dp),
             contentAlignment = Alignment.Center,
           ) {
-            Icon(
-              imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
-              contentDescription = tab.label,
-              tint = tint,
-              modifier = Modifier.size(23.dp),
-            )
-            if (tab == MainTab.BAG && cartItemCount > 0) {
-              Box(
-                modifier =
-                  Modifier.align(Alignment.TopEnd)
-                    .offset(x = 6.dp, y = (-3).dp)
-                    .size(16.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.primaryContainer),
-                contentAlignment = Alignment.Center,
+            if (tab == MainTab.BAG) {
+              BadgedBox(
+                badge = {
+                  if (cartItemCount > 0) {
+                    Badge(
+                      containerColor = MaterialTheme.colorScheme.primaryContainer,
+                      contentColor = Color.White,
+                      modifier = Modifier.scale(badgeScale).testTag("bottom_bar_cart_badge"),
+                    ) {
+                      Text(
+                        text = if (cartItemCount > 99) "99+" else cartItemCount.toString(),
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                      )
+                    }
+                  }
+                }
               ) {
-                Text(
-                  text = cartItemCount.toString(),
-                  color = Color.White,
-                  fontSize = 9.sp,
-                  fontWeight = FontWeight.ExtraBold,
+                Icon(
+                  imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
+                  contentDescription =
+                    if (cartItemCount > 0) "${tab.label}, $cartItemCount items in cart"
+                    else tab.label,
+                  tint = tint,
+                  modifier = Modifier.size(23.dp),
                 )
               }
+            } else {
+              Icon(
+                imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
+                contentDescription = tab.label,
+                tint = tint,
+                modifier = Modifier.size(23.dp),
+              )
             }
           }
           Text(

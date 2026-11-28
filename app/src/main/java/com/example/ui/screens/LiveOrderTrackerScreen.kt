@@ -37,6 +37,7 @@ import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Cottage
 import androidx.compose.material.icons.filled.DeliveryDining
 import androidx.compose.material.icons.filled.HeadsetMic
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Icecream
 import androidx.compose.material.icons.filled.Moped
 import androidx.compose.material.icons.filled.MyLocation
@@ -92,6 +93,7 @@ fun LiveOrderTrackerScreen(
   onShareLink: () -> Unit,
   onOpenRewards: () -> Unit,
   onShowToast: (String) -> Unit,
+  onViewOrderHistory: () -> Unit = {},
   modifier: Modifier = Modifier,
 ) {
   val extended = MaterialTheme.iceScreamColors
@@ -960,6 +962,37 @@ fun LiveOrderTrackerScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp),
       ) {
+        Surface(
+          shape = CircleShape,
+          color = extended.surfaceContainerLow,
+          shadowElevation = 2.dp,
+          modifier =
+            Modifier.fillMaxWidth()
+              .height(48.dp)
+              .clip(CircleShape)
+              .clickable(onClick = onViewOrderHistory)
+              .testTag("btn_order_history"),
+        ) {
+          Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center,
+          ) {
+            Icon(
+              imageVector = Icons.Filled.History,
+              contentDescription = null,
+              tint = MaterialTheme.colorScheme.primary,
+              modifier = Modifier.size(20.dp),
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+              text = "View Order History",
+              style = MaterialTheme.typography.labelLarge,
+              fontWeight = FontWeight.Bold,
+              color = MaterialTheme.colorScheme.primary,
+            )
+          }
+        }
+
         Surface(
           shape = CircleShape,
           color = extended.surfaceContainerLow,

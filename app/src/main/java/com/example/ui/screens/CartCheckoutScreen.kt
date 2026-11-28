@@ -35,6 +35,7 @@ import androidx.compose.material.icons.filled.ConfirmationNumber
 import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Icecream
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.LocationOn
@@ -106,6 +107,7 @@ fun CartCheckoutScreen(
   onPlaceOrder: () -> Unit,
   onOpenRewards: () -> Unit,
   onExploreFlavors: () -> Unit,
+  onOpenOrderHistory: () -> Unit = {},
   modifier: Modifier = Modifier,
 ) {
   val extended = MaterialTheme.iceScreamColors
@@ -157,24 +159,55 @@ fun CartCheckoutScreen(
 
           Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-            modifier =
-              Modifier.clip(CircleShape)
-                .clickable(onClick = onClearBag)
-                .padding(horizontal = 8.dp, vertical = 6.dp)
-                .testTag("cart_clear_btn"),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
           ) {
-            Icon(
-              imageVector = Icons.Filled.DeleteSweep,
-              contentDescription = "Clear bag",
-              tint = MaterialTheme.colorScheme.onSurfaceVariant,
-              modifier = Modifier.size(18.dp),
-            )
-            Text(
-              text = "Clear",
-              style = MaterialTheme.typography.labelLarge,
-              color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            Surface(
+              onClick = onOpenOrderHistory,
+              shape = CircleShape,
+              color = extended.surfaceContainerLow,
+              modifier = Modifier.testTag("cart_order_history_btn"),
+            ) {
+              Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+              ) {
+                Icon(
+                  imageVector = Icons.Filled.History,
+                  contentDescription = "Order history",
+                  tint = MaterialTheme.colorScheme.primary,
+                  modifier = Modifier.size(16.dp),
+                )
+                Text(
+                  text = "History",
+                  style = MaterialTheme.typography.labelLarge,
+                  fontWeight = FontWeight.Bold,
+                  color = MaterialTheme.colorScheme.primary,
+                )
+              }
+            }
+
+            Row(
+              verticalAlignment = Alignment.CenterVertically,
+              horizontalArrangement = Arrangement.spacedBy(4.dp),
+              modifier =
+                Modifier.clip(CircleShape)
+                  .clickable(onClick = onClearBag)
+                  .padding(horizontal = 8.dp, vertical = 6.dp)
+                  .testTag("cart_clear_btn"),
+            ) {
+              Icon(
+                imageVector = Icons.Filled.DeleteSweep,
+                contentDescription = "Clear bag",
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(18.dp),
+              )
+              Text(
+                text = "Clear",
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+              )
+            }
           }
         }
 
